@@ -80,6 +80,17 @@ python report_v05.py
 The simulator, templates and detectors use only the Python standard library (3.9+). The ranking
 experiment needs numpy and scikit-learn. A fixed seed (20261123) reproduces every number exactly.
 
+## Score your own detector
+
+    python tools/make_challenge.py --out challenge --reference   # the 60 sessions as files, about 2 minutes
+    python examples/naive_detector.py challenge/test my_alerts.csv   # or your own detector
+    python tools/score_alerts.py --key challenge/test_key --alerts my_alerts.csv
+
+The files your detector reads carry no labels, and the accounts have neutral ids. The labels are in a
+separate folder that only the scorer reads. Alerts are a CSV of order ids, time windows or flagged
+accounts. Scoring the reference detector's alerts this way gives the paper's figures. File formats and
+scoring rules: `docs/SCORE_YOUR_OWN_DETECTOR.md`.
+
 ## Specification and alert record (draft)
 
 `spec/PROCEDURES.md` states the procedures, the calibration method and the alert record without
@@ -106,6 +117,7 @@ To run the procedures on your own order and fill files, see `docs/RUN_ON_YOUR_OW
     spoofbench/equities.py   extension set: three equities layering templates, account linking
     spoofbench/learned.py    v0.5 learned detector: pull groups, features, model, out-of-fold thresholds, scoring
     spoofbench/stress.py     v0.5 stress tier: harder legitimate accounts and adaptive manipulation
+    spoofbench/challenge.py  the benchmark as label-free files, and scoring of an outside detector's alerts
     run_benchmark.py         all experiments on the simulated market
     run_real.py              replay and experiments on recorded data
     run_equities.py          the extension set on the simulated market
@@ -122,6 +134,9 @@ To run the procedures on your own order and fill files, see `docs/RUN_ON_YOUR_OW
     tools/make_figures.py    the figure in the paper
     tools/emit_alerts.py     detector output as alert records that follow spec/alert.schema.json
     tools/run_on_csv.py      the procedures on order and fill files in the published CSV format
+    tools/make_challenge.py  writes training and test sessions as files, labels kept apart
+    tools/score_alerts.py    scores an alert file against the labels
+    examples/naive_detector.py  a short detector that shows the file formats
     data/sample/             one exported simulated session
 
 ## The benchmark
@@ -202,8 +217,8 @@ results files hold aggregate statistics only.
 
 ## If you use it
 
-If you run the benchmark against your own detector or data, please open a "Usage report" issue and say
-what you ran and what you found. Reports of things that break are as useful as results.
+If you run the benchmark against your own detector or data (`docs/SCORE_YOUR_OWN_DETECTOR.md` is the
+quickest way), please open a "Usage report" issue and say what you ran and what you found. Reports of things that break are as useful as results.
 You can also write to hello@auspexsurveillance.com.
 
 ## Citation
