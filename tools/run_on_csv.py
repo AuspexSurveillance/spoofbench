@@ -11,9 +11,10 @@ the reference procedures on them and get alert records that follow spec/alert.sc
 --k-class   size multiple per class, for example mm=0.3,exec=0.2,prop=0.1,basis=0.02 (the default,
             which is what the seeded calibration chose on the simulated market)
 --k         size multiple for accounts with no class (default 0.1)
+--thresholds  the thresholds.json written by tools/calibrate_on_csv.py; its multiples replace --k-class
 
-This tool applies multiples you give it. It does not choose them. Choosing them by the seeded
-method is done by run_benchmark.py (simulated market) and run_real.py (recorded exchange data).
+This tool applies multiples you give it. It does not choose them. tools/calibrate_on_csv.py chooses
+them for your own accounts by the seeded method, from your files and recorded market data.
 """
 import argparse, csv, gzip, json, os, sys
 from collections import defaultdict
@@ -97,9 +98,12 @@ def main():
     ap.add_argument("--classes", default=None)
     ap.add_argument("--k-class", default=",".join(f"{k}={v}" for k, v in sorted(CLASS_K.items())))
     ap.add_argument("--k", type=float, default=0.1)
+    ap.add_argument("--thresholds", default=None)
     ap.add_argument("--out", default="alerts.jsonl")
     a = ap.parse_args()
     k_class = {kv.split("=")[0]: float(kv.split("=")[1]) for kv in a.k_class.split(",") if kv}
+    if a.thresholds:
+        k_class = {k: float(v) for k, v in json.load(open(a.thresholds))["k_by_class"].items()}
     log = load(a.orders, a.fills, a.classes)
     P = params_for(log, k_class, a.k)
     alerts = emit([Index(log)], P, budget=None)

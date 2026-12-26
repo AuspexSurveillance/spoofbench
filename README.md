@@ -130,6 +130,12 @@ To run the procedures on your own order and fill files, see `docs/RUN_ON_YOUR_OW
         --classes data/sample/episodes_030.json
     python tests/test_csv.py            # the files flag the same orders as the session they were written from
 
+To choose the multiples for your own accounts, from your order files and recorded market data
+(section 5 of the same guide; `python tests/test_calibrate_csv.py` checks it):
+
+    python tools/make_sample_market.py --out sample_calib        # a made-up market and firm to try it on
+    python tools/calibrate_on_csv.py --manifest sample_calib/sessions.csv --classes sample_calib/classes.csv --out sample_calib/calib
+
 ## Layout
 
     spoofbench/sim.py        price-time-priority order book, two correlated instruments, background flow
@@ -158,6 +164,9 @@ To run the procedures on your own order and fill files, see `docs/RUN_ON_YOUR_OW
     tools/make_figures.py    the figure in the paper
     tools/emit_alerts.py     detector output as alert records that follow spec/alert.schema.json
     tools/run_on_csv.py      the procedures on order and fill files in the published CSV format
+    tools/calibrate_on_csv.py  chooses the class multiples for a firm's own order files by the seeded method
+    tools/make_sample_market.py  a made-up market and firm, to try calibrate_on_csv.py without market data
+    tools/firm_files_from_windows.py  a stand-in firm on recorded windows, for the same purpose
     tools/make_challenge.py  writes training and test sessions as files, labels kept apart
     tools/score_alerts.py    scores an alert file against the labels
     tools/seed_study.py      run_benchmark.py on ten seeds, with a summary of the spread

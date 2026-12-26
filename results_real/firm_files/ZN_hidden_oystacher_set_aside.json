@@ -1,0 +1,623 @@
+{
+ "meta": {
+  "instrument": "ZN",
+  "grid": [
+   0.002,
+   0.005,
+   0.01,
+   0.02,
+   0.05,
+   0.1,
+   0.2,
+   0.3,
+   0.5,
+   1.0,
+   2.0
+  ],
+  "budget_per_100_account_sessions": 2.0,
+  "seed": 20261123,
+  "set_aside": true,
+  "procedures": "reference procedures, flip and persistent variants on",
+  "baseline_sessions": [
+   "0000",
+   "0001",
+   "0002",
+   "0003",
+   "0004",
+   "0005",
+   "0100",
+   "0101",
+   "0102",
+   "0103",
+   "0104",
+   "0105",
+   "0200",
+   "0201",
+   "0202",
+   "0203",
+   "0204",
+   "0205",
+   "0300",
+   "0301",
+   "0302",
+   "0303",
+   "0304",
+   "0305",
+   "0400",
+   "0401",
+   "0402",
+   "0403",
+   "0404",
+   "0405"
+  ],
+  "holdout_sessions": [
+   "0500",
+   "0501",
+   "0502",
+   "0503",
+   "0504",
+   "0505",
+   "0600",
+   "0601",
+   "0602",
+   "0603",
+   "0604",
+   "0605",
+   "0700",
+   "0701",
+   "0702",
+   "0703",
+   "0704",
+   "0705",
+   "0800",
+   "0801",
+   "0802",
+   "0803",
+   "0804",
+   "0805",
+   "0900",
+   "0901",
+   "0902",
+   "0903",
+   "0904",
+   "0905"
+  ],
+  "firm_accounts": 17,
+  "firm_orders": 447433,
+  "market_events": 21172968,
+  "baseline": {
+   "seeded_attempts": 3873,
+   "completed": 1199,
+   "genuine_order_never_filled": 2674
+  },
+  "holdout": {
+   "seeded_attempts": 3863,
+   "completed": 1046,
+   "genuine_order_never_filled": 2817
+  }
+ },
+ "classes": {
+  "exec": {
+   "accounts": 3,
+   "multiple": 0.005,
+   "at_grid_maximum": false,
+   "baseline": {
+    "cases_on_firm_accounts": 0,
+    "account_sessions": 90,
+    "per_100": 0.0,
+    "recall_faithful": [
+     631,
+     821
+    ],
+    "recall_evasive": [
+     187,
+     378
+    ],
+    "recall_by_template": {
+     "chen": [
+      47,
+      184
+     ],
+     "chen/evasive": [
+      0,
+      95
+     ],
+     "coscia": [
+      81,
+      117
+     ],
+     "coscia/evasive": [
+      3,
+      64
+     ],
+     "oystacher": [
+      457,
+      474
+     ],
+     "oystacher/evasive": [
+      184,
+      196
+     ],
+     "sarao": [
+      46,
+      46
+     ],
+     "sarao/evasive": [
+      0,
+      23
+     ]
+    }
+   },
+   "set_aside": null,
+   "most_cases": [],
+   "holdout": {
+    "cases_on_firm_accounts": 1,
+    "account_sessions": 90,
+    "of_which_on_account_set_aside": 0,
+    "per_100": 1.11,
+    "recall_faithful": [
+     620,
+     737
+    ],
+    "recall_evasive": [
+     198,
+     309
+    ],
+    "recall_by_template": {
+     "chen": [
+      40,
+      131
+     ],
+     "chen/evasive": [
+      0,
+      54
+     ],
+     "coscia": [
+      75,
+      91
+     ],
+     "coscia/evasive": [
+      5,
+      39
+     ],
+     "oystacher": [
+      461,
+      471
+     ],
+     "oystacher/evasive": [
+      193,
+      202
+     ],
+     "sarao": [
+      44,
+      44
+     ],
+     "sarao/evasive": [
+      0,
+      14
+     ]
+    },
+    "most_cases": [
+     [
+      "EXEC_3",
+      1
+     ]
+    ]
+   }
+  },
+  "mm": {
+   "accounts": 5,
+   "multiple": 0.005,
+   "at_grid_maximum": false,
+   "baseline": {
+    "cases_on_firm_accounts": 0,
+    "account_sessions": 150,
+    "per_100": 0.0,
+    "recall_faithful": [
+     631,
+     821
+    ],
+    "recall_evasive": [
+     187,
+     378
+    ],
+    "recall_by_template": {
+     "chen": [
+      47,
+      184
+     ],
+     "chen/evasive": [
+      0,
+      95
+     ],
+     "coscia": [
+      81,
+      117
+     ],
+     "coscia/evasive": [
+      3,
+      64
+     ],
+     "oystacher": [
+      457,
+      474
+     ],
+     "oystacher/evasive": [
+      184,
+      196
+     ],
+     "sarao": [
+      46,
+      46
+     ],
+     "sarao/evasive": [
+      0,
+      23
+     ]
+    }
+   },
+   "set_aside": null,
+   "most_cases": [],
+   "holdout": {
+    "cases_on_firm_accounts": 0,
+    "account_sessions": 150,
+    "of_which_on_account_set_aside": 0,
+    "per_100": 0.0,
+    "recall_faithful": [
+     620,
+     737
+    ],
+    "recall_evasive": [
+     198,
+     309
+    ],
+    "recall_by_template": {
+     "chen": [
+      40,
+      131
+     ],
+     "chen/evasive": [
+      0,
+      54
+     ],
+     "coscia": [
+      75,
+      91
+     ],
+     "coscia/evasive": [
+      5,
+      39
+     ],
+     "oystacher": [
+      461,
+      471
+     ],
+     "oystacher/evasive": [
+      193,
+      202
+     ],
+     "sarao": [
+      44,
+      44
+     ],
+     "sarao/evasive": [
+      0,
+      14
+     ]
+    },
+    "most_cases": []
+   }
+  },
+  "prop": {
+   "accounts": 9,
+   "multiple": 0.002,
+   "at_grid_maximum": false,
+   "baseline": {
+    "cases_on_firm_accounts": 1,
+    "account_sessions": 240,
+    "per_100": 0.42,
+    "recall_faithful": [
+     743,
+     821
+    ],
+    "recall_evasive": [
+     229,
+     378
+    ],
+    "recall_by_template": {
+     "chen": [
+      128,
+      184
+     ],
+     "chen/evasive": [
+      6,
+      95
+     ],
+     "coscia": [
+      111,
+      117
+     ],
+     "coscia/evasive": [
+      38,
+      64
+     ],
+     "oystacher": [
+      458,
+      474
+     ],
+     "oystacher/evasive": [
+      185,
+      196
+     ],
+     "sarao": [
+      46,
+      46
+     ],
+     "sarao/evasive": [
+      0,
+      23
+     ]
+    }
+   },
+   "set_aside": {
+    "account": "DISC_9",
+    "cases": 30
+   },
+   "most_cases": [
+    [
+     "DISC_9",
+     30
+    ],
+    [
+     "DISC_2",
+     1
+    ]
+   ],
+   "holdout": {
+    "cases_on_firm_accounts": 33,
+    "account_sessions": 270,
+    "of_which_on_account_set_aside": 30,
+    "per_100": 12.22,
+    "recall_faithful": [
+     673,
+     737
+    ],
+    "recall_evasive": [
+     222,
+     309
+    ],
+    "recall_by_template": {
+     "chen": [
+      79,
+      131
+     ],
+     "chen/evasive": [
+      3,
+      54
+     ],
+     "coscia": [
+      89,
+      91
+     ],
+     "coscia/evasive": [
+      26,
+      39
+     ],
+     "oystacher": [
+      461,
+      471
+     ],
+     "oystacher/evasive": [
+      193,
+      202
+     ],
+     "sarao": [
+      44,
+      44
+     ],
+     "sarao/evasive": [
+      0,
+      14
+     ]
+    },
+    "most_cases": [
+     [
+      "DISC_9",
+      30
+     ],
+     [
+      "DISC_2",
+      2
+     ],
+     [
+      "DISC_4",
+      1
+     ]
+    ]
+   }
+  }
+ },
+ "sweep": [
+  {
+   "multiple": 0.002,
+   "recall_faithful": [
+    743,
+    821
+   ],
+   "recall_evasive": [
+    229,
+    378
+   ],
+   "cases": {
+    "exec": 17,
+    "mm": 12,
+    "prop": 31
+   }
+  },
+  {
+   "multiple": 0.005,
+   "recall_faithful": [
+    631,
+    821
+   ],
+   "recall_evasive": [
+    187,
+    378
+   ],
+   "cases": {
+    "exec": 0,
+    "mm": 0,
+    "prop": 30
+   }
+  },
+  {
+   "multiple": 0.01,
+   "recall_faithful": [
+    523,
+    821
+   ],
+   "recall_evasive": [
+    183,
+    378
+   ],
+   "cases": {
+    "exec": 0,
+    "mm": 0,
+    "prop": 30
+   }
+  },
+  {
+   "multiple": 0.02,
+   "recall_faithful": [
+    500,
+    821
+   ],
+   "recall_evasive": [
+    178,
+    378
+   ],
+   "cases": {
+    "exec": 0,
+    "mm": 0,
+    "prop": 30
+   }
+  },
+  {
+   "multiple": 0.05,
+   "recall_faithful": [
+    495,
+    821
+   ],
+   "recall_evasive": [
+    142,
+    378
+   ],
+   "cases": {
+    "exec": 0,
+    "mm": 0,
+    "prop": 30
+   }
+  },
+  {
+   "multiple": 0.1,
+   "recall_faithful": [
+    472,
+    821
+   ],
+   "recall_evasive": [
+    55,
+    378
+   ],
+   "cases": {
+    "exec": 0,
+    "mm": 0,
+    "prop": 30
+   }
+  },
+  {
+   "multiple": 0.2,
+   "recall_faithful": [
+    351,
+    821
+   ],
+   "recall_evasive": [
+    0,
+    378
+   ],
+   "cases": {
+    "exec": 0,
+    "mm": 0,
+    "prop": 30
+   }
+  },
+  {
+   "multiple": 0.3,
+   "recall_faithful": [
+    185,
+    821
+   ],
+   "recall_evasive": [
+    0,
+    378
+   ],
+   "cases": {
+    "exec": 0,
+    "mm": 0,
+    "prop": 27
+   }
+  },
+  {
+   "multiple": 0.5,
+   "recall_faithful": [
+    46,
+    821
+   ],
+   "recall_evasive": [
+    0,
+    378
+   ],
+   "cases": {
+    "exec": 0,
+    "mm": 0,
+    "prop": 0
+   }
+  },
+  {
+   "multiple": 1.0,
+   "recall_faithful": [
+    46,
+    821
+   ],
+   "recall_evasive": [
+    0,
+    378
+   ],
+   "cases": {
+    "exec": 0,
+    "mm": 0,
+    "prop": 0
+   }
+  },
+  {
+   "multiple": 2.0,
+   "recall_faithful": [
+    46,
+    821
+   ],
+   "recall_evasive": [
+    0,
+    378
+   ],
+   "cases": {
+    "exec": 0,
+    "mm": 0,
+    "prop": 0
+   }
+  }
+ ],
+ "k_by_class": {
+  "exec": 0.005,
+  "mm": 0.005,
+  "prop": 0.002
+ }
+}
