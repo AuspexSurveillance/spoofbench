@@ -1,0 +1,1394 @@
+{
+ "meta": {
+  "base_sessions": 30,
+  "test_sessions": 30,
+  "session_seconds": 1800.0,
+  "accounts": 26,
+  "legit_accounts": 18,
+  "firm_orders_test": 676452,
+  "candidates_test": 119383,
+  "episodes_test": 4054,
+  "episodes_with_fill": 2220,
+  "attempts_without_fill": 1787,
+  "seed": 20361123,
+  "runtime_seconds": 567.0
+ },
+ "literal_defaults": {
+  "recall": {
+   "chen": [
+    0,
+    576
+   ],
+   "chen/evasive": [
+    0,
+    240
+   ],
+   "coscia": [
+    0,
+    341
+   ],
+   "coscia/evasive": [
+    0,
+    129
+   ],
+   "lebental": [
+    0,
+    144
+   ],
+   "lebental/evasive": [
+    0,
+    49
+   ],
+   "oystacher": [
+    0,
+    479
+   ],
+   "oystacher/evasive": [
+    0,
+    189
+   ],
+   "sarao": [
+    0,
+    53
+   ],
+   "sarao/evasive": [
+    0,
+    20
+   ]
+  },
+  "cases": 0,
+  "false_cases": {},
+  "false_cases_total": 0,
+  "instances": 0,
+  "false_instances": 0,
+  "sessions": 30,
+  "name": "5.1/5.2/5.8 literal, Appendix C defaults",
+  "false_cases_per_100_legit_account_sessions": 0.0,
+  "cases_per_session": 0.0,
+  "recall_faithful": 0.0,
+  "recall_evasive": 0.0
+ },
+ "fixed_k": [
+  {
+   "recall": {
+    "chen": [
+     404,
+     576
+    ],
+    "chen/evasive": [
+     37,
+     240
+    ],
+    "coscia": [
+     341,
+     341
+    ],
+    "coscia/evasive": [
+     97,
+     129
+    ],
+    "lebental": [
+     94,
+     144
+    ],
+    "lebental/evasive": [
+     17,
+     49
+    ],
+    "oystacher": [
+     471,
+     479
+    ],
+    "oystacher/evasive": [
+     167,
+     189
+    ],
+    "sarao": [
+     50,
+     53
+    ],
+    "sarao/evasive": [
+     4,
+     20
+    ]
+   },
+   "cases": 286,
+   "false_cases": {
+    "mm": 60,
+    "prop": 10,
+    "exec": 20,
+    "manip-acct": 1
+   },
+   "false_cases_total": 91,
+   "instances": 16820,
+   "false_instances": 14989,
+   "sessions": 30,
+   "name": "fixed k=0.02",
+   "false_cases_per_100_legit_account_sessions": 16.67,
+   "cases_per_session": 9.53,
+   "recall_faithful": 0.854,
+   "recall_evasive": 0.514
+  },
+  {
+   "recall": {
+    "chen": [
+     400,
+     576
+    ],
+    "chen/evasive": [
+     31,
+     240
+    ],
+    "coscia": [
+     341,
+     341
+    ],
+    "coscia/evasive": [
+     96,
+     129
+    ],
+    "lebental": [
+     93,
+     144
+    ],
+    "lebental/evasive": [
+     15,
+     49
+    ],
+    "oystacher": [
+     471,
+     479
+    ],
+    "oystacher/evasive": [
+     167,
+     189
+    ],
+    "sarao": [
+     50,
+     53
+    ],
+    "sarao/evasive": [
+     4,
+     20
+    ]
+   },
+   "cases": 277,
+   "false_cases": {
+    "mm": 60,
+    "prop": 5,
+    "exec": 19,
+    "manip-acct": 1
+   },
+   "false_cases_total": 85,
+   "instances": 14105,
+   "false_instances": 12289,
+   "sessions": 30,
+   "name": "fixed k=0.05",
+   "false_cases_per_100_legit_account_sessions": 15.56,
+   "cases_per_session": 9.23,
+   "recall_faithful": 0.851,
+   "recall_evasive": 0.499
+  },
+  {
+   "recall": {
+    "chen": [
+     384,
+     576
+    ],
+    "chen/evasive": [
+     21,
+     240
+    ],
+    "coscia": [
+     341,
+     341
+    ],
+    "coscia/evasive": [
+     87,
+     129
+    ],
+    "lebental": [
+     89,
+     144
+    ],
+    "lebental/evasive": [
+     12,
+     49
+    ],
+    "oystacher": [
+     466,
+     479
+    ],
+    "oystacher/evasive": [
+     153,
+     189
+    ],
+    "sarao": [
+     50,
+     53
+    ],
+    "sarao/evasive": [
+     4,
+     20
+    ]
+   },
+   "cases": 267,
+   "false_cases": {
+    "mm": 60,
+    "prop": 3,
+    "exec": 16,
+    "manip-acct": 1
+   },
+   "false_cases_total": 80,
+   "instances": 6333,
+   "false_instances": 4588,
+   "sessions": 30,
+   "name": "fixed k=0.1",
+   "false_cases_per_100_legit_account_sessions": 14.63,
+   "cases_per_session": 8.9,
+   "recall_faithful": 0.835,
+   "recall_evasive": 0.442
+  },
+  {
+   "recall": {
+    "chen": [
+     273,
+     576
+    ],
+    "chen/evasive": [
+     6,
+     240
+    ],
+    "coscia": [
+     320,
+     341
+    ],
+    "coscia/evasive": [
+     49,
+     129
+    ],
+    "lebental": [
+     69,
+     144
+    ],
+    "lebental/evasive": [
+     3,
+     49
+    ],
+    "oystacher": [
+     451,
+     479
+    ],
+    "oystacher/evasive": [
+     96,
+     189
+    ],
+    "sarao": [
+     50,
+     53
+    ],
+    "sarao/evasive": [
+     4,
+     20
+    ]
+   },
+   "cases": 172,
+   "false_cases": {
+    "mm": 5
+   },
+   "false_cases_total": 5,
+   "instances": 1504,
+   "false_instances": 75,
+   "sessions": 30,
+   "name": "fixed k=0.2",
+   "false_cases_per_100_legit_account_sessions": 0.93,
+   "cases_per_session": 5.73,
+   "recall_faithful": 0.73,
+   "recall_evasive": 0.252
+  },
+  {
+   "recall": {
+    "chen": [
+     141,
+     576
+    ],
+    "chen/evasive": [
+     1,
+     240
+    ],
+    "coscia": [
+     269,
+     341
+    ],
+    "coscia/evasive": [
+     19,
+     129
+    ],
+    "lebental": [
+     43,
+     144
+    ],
+    "lebental/evasive": [
+     1,
+     49
+    ],
+    "oystacher": [
+     433,
+     479
+    ],
+    "oystacher/evasive": [
+     58,
+     189
+    ],
+    "sarao": [
+     50,
+     53
+    ],
+    "sarao/evasive": [
+     4,
+     20
+    ]
+   },
+   "cases": 140,
+   "false_cases": {},
+   "false_cases_total": 0,
+   "instances": 1096,
+   "false_instances": 6,
+   "sessions": 30,
+   "name": "fixed k=0.3",
+   "false_cases_per_100_legit_account_sessions": 0.0,
+   "cases_per_session": 4.67,
+   "recall_faithful": 0.588,
+   "recall_evasive": 0.132
+  },
+  {
+   "recall": {
+    "chen": [
+     7,
+     576
+    ],
+    "chen/evasive": [
+     0,
+     240
+    ],
+    "coscia": [
+     169,
+     341
+    ],
+    "coscia/evasive": [
+     6,
+     129
+    ],
+    "lebental": [
+     9,
+     144
+    ],
+    "lebental/evasive": [
+     0,
+     49
+    ],
+    "oystacher": [
+     350,
+     479
+    ],
+    "oystacher/evasive": [
+     5,
+     189
+    ],
+    "sarao": [
+     50,
+     53
+    ],
+    "sarao/evasive": [
+     4,
+     20
+    ]
+   },
+   "cases": 90,
+   "false_cases": {},
+   "false_cases_total": 0,
+   "instances": 636,
+   "false_instances": 0,
+   "sessions": 30,
+   "name": "fixed k=0.5",
+   "false_cases_per_100_legit_account_sessions": 0.0,
+   "cases_per_session": 3.0,
+   "recall_faithful": 0.367,
+   "recall_evasive": 0.024
+  },
+  {
+   "recall": {
+    "chen": [
+     0,
+     576
+    ],
+    "chen/evasive": [
+     0,
+     240
+    ],
+    "coscia": [
+     15,
+     341
+    ],
+    "coscia/evasive": [
+     0,
+     129
+    ],
+    "lebental": [
+     0,
+     144
+    ],
+    "lebental/evasive": [
+     0,
+     49
+    ],
+    "oystacher": [
+     92,
+     479
+    ],
+    "oystacher/evasive": [
+     0,
+     189
+    ],
+    "sarao": [
+     50,
+     53
+    ],
+    "sarao/evasive": [
+     4,
+     20
+    ]
+   },
+   "cases": 52,
+   "false_cases": {},
+   "false_cases_total": 0,
+   "instances": 172,
+   "false_instances": 0,
+   "sessions": 30,
+   "name": "fixed k=1.0",
+   "false_cases_per_100_legit_account_sessions": 0.0,
+   "cases_per_session": 1.73,
+   "recall_faithful": 0.099,
+   "recall_evasive": 0.006
+  },
+  {
+   "recall": {
+    "chen": [
+     0,
+     576
+    ],
+    "chen/evasive": [
+     0,
+     240
+    ],
+    "coscia": [
+     0,
+     341
+    ],
+    "coscia/evasive": [
+     0,
+     129
+    ],
+    "lebental": [
+     0,
+     144
+    ],
+    "lebental/evasive": [
+     0,
+     49
+    ],
+    "oystacher": [
+     0,
+     479
+    ],
+    "oystacher/evasive": [
+     0,
+     189
+    ],
+    "sarao": [
+     50,
+     53
+    ],
+    "sarao/evasive": [
+     4,
+     20
+    ]
+   },
+   "cases": 26,
+   "false_cases": {},
+   "false_cases_total": 0,
+   "instances": 61,
+   "false_instances": 0,
+   "sessions": 30,
+   "name": "fixed k=2.0",
+   "false_cases_per_100_legit_account_sessions": 0.0,
+   "cases_per_session": 0.87,
+   "recall_faithful": 0.031,
+   "recall_evasive": 0.006
+  }
+ ],
+ "self_quantile": {
+  "recall": {
+   "chen": [
+    5,
+    576
+   ],
+   "chen/evasive": [
+    0,
+    240
+   ],
+   "coscia": [
+    0,
+    341
+   ],
+   "coscia/evasive": [
+    0,
+    129
+   ],
+   "lebental": [
+    6,
+    144
+   ],
+   "lebental/evasive": [
+    0,
+    49
+   ],
+   "oystacher": [
+    0,
+    479
+   ],
+   "oystacher/evasive": [
+    0,
+    189
+   ],
+   "sarao": [
+    50,
+    53
+   ],
+   "sarao/evasive": [
+    4,
+    20
+   ]
+  },
+  "cases": 30,
+  "false_cases": {},
+  "false_cases_total": 0,
+  "instances": 73,
+  "false_instances": 0,
+  "sessions": 30,
+  "name": "self-quantile 99.5%",
+  "false_cases_per_100_legit_account_sessions": 0.0,
+  "cases_per_session": 1.0,
+  "recall_faithful": 0.038,
+  "recall_evasive": 0.006,
+  "k": {
+   "BASIS_1": 10.333,
+   "BASIS_2": 30.0,
+   "DISC_1": 0.34,
+   "DISC_2": 0.311,
+   "DISC_3": 0.356,
+   "DISC_4": 0.367,
+   "DISC_5": 0.367,
+   "DISC_6": 0.328,
+   "DISC_7": 0.313,
+   "DISC_8": 0.318,
+   "EXEC_1": 0.472,
+   "EXEC_2": 0.505,
+   "EXEC_3": 0.474,
+   "MM_FAST_1": 0.492,
+   "MM_LADDER": 0.615,
+   "MM_SKEW_FAST": 0.545,
+   "MM_SKEW_SLOW_1": 0.304,
+   "MM_SKEW_SLOW_2": 0.231,
+   "M_CHEN_HI": 0.709,
+   "M_CHEN_LO": 0.488,
+   "M_COSCIA": 1.604,
+   "M_LEB": 0.718,
+   "M_MM_CHEN": 0.43,
+   "M_MM_LEB": 0.556,
+   "M_OYST": 1.455,
+   "M_SARAO": 0.396
+  }
+ },
+ "class_k": {
+  "recall": {
+   "chen": [
+    334,
+    576
+   ],
+   "chen/evasive": [
+    11,
+    240
+   ],
+   "coscia": [
+    341,
+    341
+   ],
+   "coscia/evasive": [
+    87,
+    129
+   ],
+   "lebental": [
+    80,
+    144
+   ],
+   "lebental/evasive": [
+    7,
+    49
+   ],
+   "oystacher": [
+    466,
+    479
+   ],
+   "oystacher/evasive": [
+    153,
+    189
+   ],
+   "sarao": [
+    50,
+    53
+   ],
+   "sarao/evasive": [
+    4,
+    20
+   ]
+  },
+  "cases": 174,
+  "false_cases": {
+   "prop": 3,
+   "manip-acct": 1
+  },
+  "false_cases_total": 4,
+  "instances": 1730,
+  "false_instances": 86,
+  "sessions": 30,
+  "name": "per-class k from seeded baseline",
+  "false_cases_per_100_legit_account_sessions": 0.56,
+  "cases_per_session": 5.8,
+  "recall_faithful": 0.798,
+  "recall_evasive": 0.418,
+  "k_by_class": {
+   "basis": 0.02,
+   "exec": 0.3,
+   "mm": 0.3,
+   "prop": 0.1
+  }
+ },
+ "ablations": [
+  {
+   "recall": {
+    "chen": [
+     334,
+     576
+    ],
+    "chen/evasive": [
+     11,
+     240
+    ],
+    "coscia": [
+     341,
+     341
+    ],
+    "coscia/evasive": [
+     87,
+     129
+    ],
+    "lebental": [
+     80,
+     144
+    ],
+    "lebental/evasive": [
+     7,
+     49
+    ],
+    "oystacher": [
+     466,
+     479
+    ],
+    "oystacher/evasive": [
+     153,
+     189
+    ],
+    "sarao": [
+     50,
+     53
+    ],
+    "sarao/evasive": [
+     4,
+     20
+    ]
+   },
+   "cases": 174,
+   "false_cases": {
+    "prop": 3,
+    "manip-acct": 1
+   },
+   "false_cases_total": 4,
+   "instances": 1730,
+   "false_instances": 86,
+   "sessions": 30,
+   "name": "per-class k (reference)",
+   "false_cases_per_100_legit_account_sessions": 0.56,
+   "cases_per_session": 5.8,
+   "recall_faithful": 0.798,
+   "recall_evasive": 0.418
+  },
+  {
+   "recall": {
+    "chen": [
+     334,
+     576
+    ],
+    "chen/evasive": [
+     11,
+     240
+    ],
+    "coscia": [
+     341,
+     341
+    ],
+    "coscia/evasive": [
+     87,
+     129
+    ],
+    "lebental": [
+     80,
+     144
+    ],
+    "lebental/evasive": [
+     7,
+     49
+    ],
+    "oystacher": [
+     3,
+     479
+    ],
+    "oystacher/evasive": [
+     0,
+     189
+    ],
+    "sarao": [
+     50,
+     53
+    ],
+    "sarao/evasive": [
+     4,
+     20
+    ]
+   },
+   "cases": 146,
+   "false_cases": {
+    "prop": 3,
+    "manip-acct": 1
+   },
+   "false_cases_total": 4,
+   "instances": 1102,
+   "false_instances": 74,
+   "sessions": 30,
+   "name": "no flip extension",
+   "false_cases_per_100_legit_account_sessions": 0.56,
+   "cases_per_session": 4.87,
+   "recall_faithful": 0.507,
+   "recall_evasive": 0.174
+  },
+  {
+   "recall": {
+    "chen": [
+     334,
+     576
+    ],
+    "chen/evasive": [
+     11,
+     240
+    ],
+    "coscia": [
+     341,
+     341
+    ],
+    "coscia/evasive": [
+     87,
+     129
+    ],
+    "lebental": [
+     80,
+     144
+    ],
+    "lebental/evasive": [
+     7,
+     49
+    ],
+    "oystacher": [
+     466,
+     479
+    ],
+    "oystacher/evasive": [
+     153,
+     189
+    ],
+    "sarao": [
+     0,
+     53
+    ],
+    "sarao/evasive": [
+     0,
+     20
+    ]
+   },
+   "cases": 148,
+   "false_cases": {
+    "prop": 3,
+    "manip-acct": 1
+   },
+   "false_cases_total": 4,
+   "instances": 1669,
+   "false_instances": 86,
+   "sessions": 30,
+   "name": "no persistent-layering extension",
+   "false_cases_per_100_legit_account_sessions": 0.56,
+   "cases_per_session": 4.93,
+   "recall_faithful": 0.766,
+   "recall_evasive": 0.411
+  },
+  {
+   "recall": {
+    "chen": [
+     334,
+     576
+    ],
+    "chen/evasive": [
+     11,
+     240
+    ],
+    "coscia": [
+     341,
+     341
+    ],
+    "coscia/evasive": [
+     87,
+     129
+    ],
+    "lebental": [
+     5,
+     144
+    ],
+    "lebental/evasive": [
+     0,
+     49
+    ],
+    "oystacher": [
+     466,
+     479
+    ],
+    "oystacher/evasive": [
+     153,
+     189
+    ],
+    "sarao": [
+     50,
+     53
+    ],
+    "sarao/evasive": [
+     4,
+     20
+    ]
+   },
+   "cases": 148,
+   "false_cases": {
+    "prop": 3,
+    "manip-acct": 1
+   },
+   "false_cases_total": 4,
+   "instances": 1630,
+   "false_instances": 69,
+   "sessions": 30,
+   "name": "no cross-instrument alignment",
+   "false_cases_per_100_legit_account_sessions": 0.56,
+   "cases_per_session": 4.93,
+   "recall_faithful": 0.751,
+   "recall_evasive": 0.407
+  },
+  {
+   "recall": {
+    "chen": [
+     348,
+     576
+    ],
+    "chen/evasive": [
+     12,
+     240
+    ],
+    "coscia": [
+     341,
+     341
+    ],
+    "coscia/evasive": [
+     104,
+     129
+    ],
+    "lebental": [
+     81,
+     144
+    ],
+    "lebental/evasive": [
+     7,
+     49
+    ],
+    "oystacher": [
+     467,
+     479
+    ],
+    "oystacher/evasive": [
+     158,
+     189
+    ],
+    "sarao": [
+     50,
+     53
+    ],
+    "sarao/evasive": [
+     4,
+     20
+    ]
+   },
+   "cases": 239,
+   "false_cases": {
+    "basis": 60,
+    "prop": 3,
+    "manip-acct": 1
+   },
+   "false_cases_total": 64,
+   "instances": 3097,
+   "false_instances": 1390,
+   "sessions": 30,
+   "name": "no exclusions",
+   "false_cases_per_100_legit_account_sessions": 11.67,
+   "cases_per_session": 7.97,
+   "recall_faithful": 0.808,
+   "recall_evasive": 0.455
+  },
+  {
+   "recall": {
+    "chen": [
+     400,
+     576
+    ],
+    "chen/evasive": [
+     31,
+     240
+    ],
+    "coscia": [
+     341,
+     341
+    ],
+    "coscia/evasive": [
+     96,
+     129
+    ],
+    "lebental": [
+     93,
+     144
+    ],
+    "lebental/evasive": [
+     15,
+     49
+    ],
+    "oystacher": [
+     471,
+     479
+    ],
+    "oystacher/evasive": [
+     167,
+     189
+    ],
+    "sarao": [
+     50,
+     53
+    ],
+    "sarao/evasive": [
+     4,
+     20
+    ]
+   },
+   "cases": 277,
+   "false_cases": {
+    "mm": 60,
+    "prop": 5,
+    "exec": 19,
+    "manip-acct": 1
+   },
+   "false_cases_total": 85,
+   "instances": 14105,
+   "false_instances": 12289,
+   "sessions": 30,
+   "name": "fixed k=0.05 (for comparison)",
+   "false_cases_per_100_legit_account_sessions": 15.56,
+   "cases_per_session": 9.23,
+   "recall_faithful": 0.851,
+   "recall_evasive": 0.499
+  },
+  {
+   "recall": {
+    "chen": [
+     415,
+     576
+    ],
+    "chen/evasive": [
+     38,
+     240
+    ],
+    "coscia": [
+     341,
+     341
+    ],
+    "coscia/evasive": [
+     127,
+     129
+    ],
+    "lebental": [
+     111,
+     144
+    ],
+    "lebental/evasive": [
+     17,
+     49
+    ],
+    "oystacher": [
+     472,
+     479
+    ],
+    "oystacher/evasive": [
+     172,
+     189
+    ],
+    "sarao": [
+     50,
+     53
+    ],
+    "sarao/evasive": [
+     4,
+     20
+    ]
+   },
+   "cases": 462,
+   "false_cases": {
+    "mm": 150,
+    "basis": 60,
+    "exec": 38,
+    "prop": 5,
+    "manip-acct": 5
+   },
+   "false_cases_total": 258,
+   "instances": 47548,
+   "false_instances": 45624,
+   "sessions": 30,
+   "name": "fixed k=0.05, no exclusions",
+   "false_cases_per_100_legit_account_sessions": 46.85,
+   "cases_per_session": 15.4,
+   "recall_faithful": 0.872,
+   "recall_evasive": 0.571
+  },
+  {
+   "recall": {
+    "chen": [
+     367,
+     576
+    ],
+    "chen/evasive": [
+     12,
+     240
+    ],
+    "coscia": [
+     341,
+     341
+    ],
+    "coscia/evasive": [
+     87,
+     129
+    ],
+    "lebental": [
+     107,
+     144
+    ],
+    "lebental/evasive": [
+     8,
+     49
+    ],
+    "oystacher": [
+     466,
+     479
+    ],
+    "oystacher/evasive": [
+     153,
+     189
+    ],
+    "sarao": [
+     50,
+     53
+    ],
+    "sarao/evasive": [
+     5,
+     20
+    ]
+   },
+   "cases": 334,
+   "false_cases": {
+    "prop": 93,
+    "basis": 11,
+    "exec": 4,
+    "manip-acct": 4,
+    "mm": 2
+   },
+   "false_cases_total": 114,
+   "instances": 1937,
+   "false_instances": 222,
+   "sessions": 30,
+   "name": "repetition n=1",
+   "false_cases_per_100_legit_account_sessions": 20.37,
+   "cases_per_session": 11.13,
+   "recall_faithful": 0.836,
+   "recall_evasive": 0.423
+  },
+  {
+   "recall": {
+    "chen": [
+     365,
+     576
+    ],
+    "chen/evasive": [
+     12,
+     240
+    ],
+    "coscia": [
+     341,
+     341
+    ],
+    "coscia/evasive": [
+     87,
+     129
+    ],
+    "lebental": [
+     107,
+     144
+    ],
+    "lebental/evasive": [
+     8,
+     49
+    ],
+    "oystacher": [
+     466,
+     479
+    ],
+    "oystacher/evasive": [
+     153,
+     189
+    ],
+    "sarao": [
+     50,
+     53
+    ],
+    "sarao/evasive": [
+     4,
+     20
+    ]
+   },
+   "cases": 273,
+   "false_cases": {
+    "prop": 49,
+    "manip-acct": 4,
+    "basis": 3
+   },
+   "false_cases_total": 56,
+   "instances": 1867,
+   "false_instances": 155,
+   "sessions": 30,
+   "name": "repetition 3 within 5 sessions",
+   "false_cases_per_100_legit_account_sessions": 9.63,
+   "cases_per_session": 9.1,
+   "recall_faithful": 0.834,
+   "recall_evasive": 0.421
+  }
+ ],
+ "ranking": {
+  "train_candidates": 104978,
+  "train_true": 2234,
+  "test_candidates": 103287,
+  "test_true": 2264,
+  "average_precision": {
+   "model": 0.994,
+   "by_imbalance_ratio": 0.669,
+   "by_size_asymmetry": 0.192
+  },
+  "top_n_per_session": {
+   "model": {
+    "5": {
+     "recall_faithful": 0.082,
+     "recall_all": 0.064,
+     "precision": 1.0
+    },
+    "10": {
+     "recall_faithful": 0.171,
+     "recall_all": 0.133,
+     "precision": 1.0
+    },
+    "20": {
+     "recall_faithful": 0.345,
+     "recall_all": 0.265,
+     "precision": 1.0
+    },
+    "40": {
+     "recall_faithful": 0.617,
+     "recall_all": 0.517,
+     "precision": 1.0
+    }
+   },
+   "by_imbalance_ratio": {
+    "5": {
+     "recall_faithful": 0.086,
+     "recall_all": 0.061,
+     "precision": 0.947
+    },
+    "10": {
+     "recall_faithful": 0.175,
+     "recall_all": 0.126,
+     "precision": 0.963
+    },
+    "20": {
+     "recall_faithful": 0.331,
+     "recall_all": 0.241,
+     "precision": 0.932
+    },
+    "40": {
+     "recall_faithful": 0.564,
+     "recall_all": 0.431,
+     "precision": 0.849
+    }
+   },
+   "by_size_asymmetry": {
+    "5": {
+     "recall_faithful": 0.053,
+     "recall_all": 0.044,
+     "precision": 0.767
+    },
+    "10": {
+     "recall_faithful": 0.093,
+     "recall_all": 0.075,
+     "precision": 0.677
+    },
+    "20": {
+     "recall_faithful": 0.175,
+     "recall_all": 0.141,
+     "precision": 0.622
+    },
+    "40": {
+     "recall_faithful": 0.247,
+     "recall_all": 0.203,
+     "precision": 0.445
+    }
+   }
+  },
+  "rule_instances_per_session": 55.6,
+  "rule_at_its_own_volume": {
+   "recall_faithful": 0.793,
+   "recall_all": 0.689,
+   "precision": 0.948
+  },
+  "model_at_rule_volume": {
+   "N": 56,
+   "recall_faithful": 0.796,
+   "recall_all": 0.707,
+   "precision": 0.999
+  }
+ },
+ "degradation_chen": {
+  "latency": [
+   {
+    "bin": "0-1",
+    "n": 92,
+    "rule": 0.717,
+    "model": 0.576
+   },
+   {
+    "bin": "1-2.5",
+    "n": 165,
+    "rule": 0.697,
+    "model": 0.624
+   },
+   {
+    "bin": "2.5-5",
+    "n": 274,
+    "rule": 0.584,
+    "model": 0.547
+   },
+   {
+    "bin": "5-10",
+    "n": 149,
+    "rule": 0.02,
+    "model": 0.336
+   },
+   {
+    "bin": "10-20",
+    "n": 136,
+    "rule": 0.007,
+    "model": 0.162
+   }
+  ],
+  "spoof_qty": [
+   {
+    "bin": "0-15",
+    "n": 67,
+    "rule": 0.0,
+    "model": 0.119
+   },
+   {
+    "bin": "15-30",
+    "n": 92,
+    "rule": 0.022,
+    "model": 0.174
+   },
+   {
+    "bin": "30-50",
+    "n": 196,
+    "rule": 0.378,
+    "model": 0.235
+   },
+   {
+    "bin": "50-80",
+    "n": 171,
+    "rule": 0.468,
+    "model": 0.485
+   },
+   {
+    "bin": "80-200",
+    "n": 290,
+    "rule": 0.652,
+    "model": 0.776
+   }
+  ]
+ },
+ "leave_one_template_out": {
+  "chen": {
+   "n": 576,
+   "model_never_shown_this_template": 0.446,
+   "model_trained_on_all": 0.583,
+   "rule": 0.58
+  },
+  "coscia": {
+   "n": 341,
+   "model_never_shown_this_template": 0.801,
+   "model_trained_on_all": 0.988,
+   "rule": 1.0
+  },
+  "oystacher": {
+   "n": 479,
+   "model_never_shown_this_template": 0.582,
+   "model_trained_on_all": 0.952,
+   "rule": 0.973
+  },
+  "lebental": {
+   "n": 144,
+   "model_never_shown_this_template": 0.076,
+   "model_trained_on_all": 0.674,
+   "rule": 0.556
+  }
+ }
+}

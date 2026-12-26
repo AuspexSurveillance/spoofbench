@@ -1,0 +1,508 @@
+{
+ "meta": {
+  "seed": 20261123,
+  "base_sessions": 16,
+  "test_sessions": 10,
+  "floor": 0.2,
+  "legit_account_sessions": 180,
+  "runtime_seconds": 384.6
+ },
+ "rate": [
+  {
+   "name": "normal rates (3 to 40 per session), two groups",
+   "all_attempts": [
+    1366,
+    1409,
+    96.9
+   ],
+   "completed_faithful": [
+    558,
+    572,
+    97.6
+   ],
+   "completed_evasive": [
+    203,
+    228,
+    89.0
+   ],
+   "false_cases_legit": 0,
+   "false_per_100": 0.0,
+   "false_groups": 9,
+   "thresholds": {
+    "basis": 0.2,
+    "exec": 0.2,
+    "mm": 0.2,
+    "prop": 0.2
+   },
+   "budget_thresholds": {
+    "basis": 0.045,
+    "exec": 0.041,
+    "mm": 0.038,
+    "prop": 0.065
+   }
+  },
+  {
+   "name": "1 episode(s) per account-session, two groups",
+   "all_attempts": [
+    74,
+    96,
+    77.1
+   ],
+   "completed_faithful": [
+    38,
+    49,
+    77.6
+   ],
+   "completed_evasive": [
+    12,
+    19,
+    63.2
+   ],
+   "false_cases_legit": 0,
+   "false_per_100": 0.0,
+   "false_groups": 5,
+   "thresholds": {
+    "basis": 0.2,
+    "exec": 0.2,
+    "mm": 0.2,
+    "prop": 0.2
+   },
+   "budget_thresholds": {
+    "basis": 0.045,
+    "exec": 0.041,
+    "mm": 0.038,
+    "prop": 0.065
+   }
+  },
+  {
+   "name": "3 episode(s) per account-session, two groups",
+   "all_attempts": [
+    219,
+    249,
+    88.0
+   ],
+   "completed_faithful": [
+    102,
+    114,
+    89.5
+   ],
+   "completed_evasive": [
+    44,
+    59,
+    74.6
+   ],
+   "false_cases_legit": 1,
+   "false_per_100": 0.56,
+   "false_groups": 9,
+   "thresholds": {
+    "basis": 0.2,
+    "exec": 0.2,
+    "mm": 0.2,
+    "prop": 0.2
+   },
+   "budget_thresholds": {
+    "basis": 0.045,
+    "exec": 0.041,
+    "mm": 0.038,
+    "prop": 0.065
+   }
+  },
+  {
+   "name": "normal rates, one group",
+   "all_attempts": [
+    1367,
+    1409,
+    97.0
+   ],
+   "completed_faithful": [
+    558,
+    572,
+    97.6
+   ],
+   "completed_evasive": [
+    204,
+    228,
+    89.5
+   ],
+   "false_cases_legit": 5,
+   "false_per_100": 2.78,
+   "false_groups": 12,
+   "thresholds": {
+    "basis": 0.2,
+    "exec": 0.26300477537681227,
+    "mm": 0.2,
+    "prop": 0.2495963725943621
+   },
+   "budget_thresholds": {
+    "basis": 0.109,
+    "exec": 0.263,
+    "mm": 0.082,
+    "prop": 0.25
+   }
+  },
+  {
+   "name": "1 episode(s) per account-session, one group",
+   "all_attempts": [
+    91,
+    96,
+    94.8
+   ],
+   "completed_faithful": [
+    49,
+    49,
+    100.0
+   ],
+   "completed_evasive": [
+    15,
+    19,
+    78.9
+   ],
+   "false_cases_legit": 2,
+   "false_per_100": 1.11,
+   "false_groups": 7,
+   "thresholds": {
+    "basis": 0.2,
+    "exec": 0.26300477537681227,
+    "mm": 0.2,
+    "prop": 0.2495963725943621
+   },
+   "budget_thresholds": {
+    "basis": 0.109,
+    "exec": 0.263,
+    "mm": 0.082,
+    "prop": 0.25
+   }
+  },
+  {
+   "name": "3 episode(s) per account-session, one group",
+   "all_attempts": [
+    234,
+    249,
+    94.0
+   ],
+   "completed_faithful": [
+    111,
+    114,
+    97.4
+   ],
+   "completed_evasive": [
+    48,
+    59,
+    81.4
+   ],
+   "false_cases_legit": 4,
+   "false_per_100": 2.22,
+   "false_groups": 8,
+   "thresholds": {
+    "basis": 0.2,
+    "exec": 0.26300477537681227,
+    "mm": 0.2,
+    "prop": 0.2495963725943621
+   },
+   "budget_thresholds": {
+    "basis": 0.109,
+    "exec": 0.263,
+    "mm": 0.082,
+    "prop": 0.25
+   }
+  }
+ ],
+ "features": [
+  {
+   "name": "all features (43)",
+   "all_attempts": [
+    1366,
+    1409,
+    96.9
+   ],
+   "completed_faithful": [
+    558,
+    572,
+    97.6
+   ],
+   "completed_evasive": [
+    203,
+    228,
+    89.0
+   ],
+   "false_cases_legit": 0,
+   "false_per_100": 0.0,
+   "false_groups": 9,
+   "thresholds": {
+    "basis": 0.2,
+    "exec": 0.2,
+    "mm": 0.2,
+    "prop": 0.2
+   },
+   "budget_thresholds": {
+    "basis": 0.045,
+    "exec": 0.041,
+    "mm": 0.038,
+    "prop": 0.065
+   },
+   "features": [
+    "Q",
+    "n_ord",
+    "n_lev",
+    "n_gen",
+    "dist_min",
+    "dist_max",
+    "dist_wm",
+    "share_touch",
+    "r_d3",
+    "r_d0",
+    "r_lvl",
+    "r_all",
+    "r_med",
+    "dur",
+    "dur_last",
+    "ent_span",
+    "fill_share",
+    "sib_fill",
+    "own_same",
+    "two_sided",
+    "opp_cxl_sim",
+    "opp_cxl_post",
+    "again_05",
+    "again_5",
+    "same_afill_post1",
+    "same_pfill_life",
+    "u_exp",
+    "u_exec",
+    "u_exec_post",
+    "u_lat",
+    "asym_exp",
+    "asym_exec",
+    "r_live",
+    "wave_cxl",
+    "r_wave",
+    "ctx_n",
+    "ctx_fill_w",
+    "ctx_exec_w",
+    "ctx_again_w",
+    "ctx_short_w",
+    "ctx_qshare",
+    "ctx_ofill",
+    "ctx_ofill_big"
+   ]
+  },
+  {
+   "name": "without the session summaries (35)",
+   "all_attempts": [
+    1362,
+    1409,
+    96.7
+   ],
+   "completed_faithful": [
+    558,
+    572,
+    97.6
+   ],
+   "completed_evasive": [
+    200,
+    228,
+    87.7
+   ],
+   "false_cases_legit": 0,
+   "false_per_100": 0.0,
+   "false_groups": 6,
+   "thresholds": {
+    "basis": 0.2,
+    "exec": 0.2,
+    "mm": 0.2,
+    "prop": 0.2
+   },
+   "budget_thresholds": {
+    "basis": 0.053,
+    "exec": 0.14,
+    "mm": 0.12,
+    "prop": 0.096
+   },
+   "features": [
+    "Q",
+    "n_ord",
+    "n_lev",
+    "n_gen",
+    "dist_min",
+    "dist_max",
+    "dist_wm",
+    "share_touch",
+    "r_d3",
+    "r_d0",
+    "r_lvl",
+    "r_all",
+    "r_med",
+    "dur",
+    "dur_last",
+    "ent_span",
+    "fill_share",
+    "sib_fill",
+    "own_same",
+    "two_sided",
+    "opp_cxl_sim",
+    "opp_cxl_post",
+    "again_05",
+    "again_5",
+    "same_afill_post1",
+    "same_pfill_life",
+    "u_exp",
+    "u_exec",
+    "u_exec_post",
+    "u_lat",
+    "asym_exp",
+    "asym_exec",
+    "r_live",
+    "wave_cxl",
+    "r_wave"
+   ]
+  },
+  {
+   "name": "session summaries only (8)",
+   "all_attempts": [
+    1224,
+    1409,
+    86.9
+   ],
+   "completed_faithful": [
+    532,
+    572,
+    93.0
+   ],
+   "completed_evasive": [
+    153,
+    228,
+    67.1
+   ],
+   "false_cases_legit": 2,
+   "false_per_100": 1.11,
+   "false_groups": 375,
+   "thresholds": {
+    "basis": 0.2,
+    "exec": 0.2,
+    "mm": 0.2,
+    "prop": 0.2579442476480629
+   },
+   "budget_thresholds": {
+    "basis": 0.032,
+    "exec": 0.006,
+    "mm": 0.045,
+    "prop": 0.258
+   },
+   "features": [
+    "ctx_n",
+    "ctx_fill_w",
+    "ctx_exec_w",
+    "ctx_again_w",
+    "ctx_short_w",
+    "ctx_qshare",
+    "ctx_ofill",
+    "ctx_ofill_big"
+   ]
+  },
+  {
+   "name": "the cancelled orders only: size, time at rest, own fills (22)",
+   "all_attempts": [
+    1325,
+    1409,
+    94.0
+   ],
+   "completed_faithful": [
+    547,
+    572,
+    95.6
+   ],
+   "completed_evasive": [
+    178,
+    228,
+    78.1
+   ],
+   "false_cases_legit": 2,
+   "false_per_100": 1.11,
+   "false_groups": 9,
+   "thresholds": {
+    "basis": 0.2,
+    "exec": 0.2354307305157867,
+    "mm": 0.2,
+    "prop": 0.2
+   },
+   "budget_thresholds": {
+    "basis": 0.072,
+    "exec": 0.235,
+    "mm": 0.193,
+    "prop": 0.162
+   },
+   "features": [
+    "Q",
+    "n_ord",
+    "n_lev",
+    "n_gen",
+    "dist_min",
+    "dist_max",
+    "dist_wm",
+    "share_touch",
+    "r_d3",
+    "r_d0",
+    "r_lvl",
+    "r_all",
+    "r_med",
+    "dur",
+    "dur_last",
+    "ent_span",
+    "fill_share",
+    "sib_fill",
+    "same_pfill_life",
+    "r_live",
+    "wave_cxl",
+    "r_wave"
+   ]
+  },
+  {
+   "name": "other side and after the cancel only (13)",
+   "all_attempts": [
+    1275,
+    1409,
+    90.5
+   ],
+   "completed_faithful": [
+    535,
+    572,
+    93.5
+   ],
+   "completed_evasive": [
+    157,
+    228,
+    68.9
+   ],
+   "false_cases_legit": 4,
+   "false_per_100": 2.22,
+   "false_groups": 40,
+   "thresholds": {
+    "basis": 0.3402687524922894,
+    "exec": 0.6944901761753322,
+    "mm": 0.2,
+    "prop": 0.43107590952569325
+   },
+   "budget_thresholds": {
+    "basis": 0.34,
+    "exec": 0.694,
+    "mm": 0.089,
+    "prop": 0.431
+   },
+   "features": [
+    "own_same",
+    "two_sided",
+    "opp_cxl_sim",
+    "opp_cxl_post",
+    "again_05",
+    "again_5",
+    "same_afill_post1",
+    "u_exp",
+    "u_exec",
+    "u_exec_post",
+    "u_lat",
+    "asym_exp",
+    "asym_exec"
+   ]
+  }
+ ]
+}

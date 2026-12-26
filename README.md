@@ -17,7 +17,8 @@ Maintained by Auspex Surveillance, Inc.: https://auspexsurveillance.com
 Measured on held-out sessions of a simulated market and of recorded CME order-by-order data for
 10-Year Treasury Note (ZN) and E-mini S&P 500 (ES) futures (simulated / ZN / ES):
 
-- Fixed default thresholds: 0.0% / 0.0% / 2.6% of completed seeded episodes detected.
+- An uncalibrated fixed threshold (the starting value in the author's own design specification, not an
+  industry default): 0.0% / 0.0% / 2.6% of completed faithful seeded episodes detected.
 - Thresholds from each account's own 99.5th percentile: 4.9% / 7.8% / 3.1%.
 - Thresholds chosen per account class on seeded sessions: 76.3% / 88.4% / 74.5%, at
   0.93 / 0.62 / 1.25 false cases per 100 legitimate account-sessions.
@@ -26,8 +27,31 @@ Measured on held-out sessions of a simulated market and of recorded CME order-by
 - A ranking model trained on seeded labels matches the rules on patterns it has seen and
   does not generalize to a held-out pattern.
 
+Recall figures above count episodes that follow the documented pattern. With evasive variants
+included, class thresholds find 66.0% / 83.6% / 61.9% of all completed episodes.
+
 Full tables: `FINDINGS.md` (simulated market), `FINDINGS_REAL.md` (all three side by side),
 `results/` and `results_real/`. Figure: `docs/fig_sweep.png`.
+
+## Robustness checks (December 2026)
+
+`FINDINGS_ROBUSTNESS.md` has three checks on the simulated market. They qualify the results above.
+
+- Seeds. The tables use one seed. Over ten seeds the class-threshold figure of 76.3% averages 77.5%
+  and ranges from 68.9% to 82.6%; the held-out ranking results move by tens of points
+  (`tools/seed_study.py`).
+- A baseline that is not clean. The class calibration assumes the accounts it is calibrated on are
+  legitimate. One hidden manipulating account in the discretionary class raises that class's
+  threshold and cuts recall from 76.3% to between 6.7% and 57.4%. Setting aside the account with the
+  most unexplained cases, for review, restored the threshold in every run tried
+  (`tools/contaminated_baseline.py`).
+- The learned detector. Its recall falls from 96.9% to 77.1% of attempts when each manipulating
+  account acts once per session, and the size and timing of the cancelled orders alone give 94.0%
+  (`tools/learned_sensitivity.py`). In every published run its operating threshold is the 0.2 floor.
+
+On twenty October 2026 days the class thresholds chosen on November days gave 4.5 false cases per
+100 legitimate account-sessions on ES, more than twice their budget. Thresholds drift and have to
+be re-calibrated.
 
 ## v0.5: a learned detector that starts from the cancel
 
@@ -136,6 +160,10 @@ To run the procedures on your own order and fill files, see `docs/RUN_ON_YOUR_OW
     tools/run_on_csv.py      the procedures on order and fill files in the published CSV format
     tools/make_challenge.py  writes training and test sessions as files, labels kept apart
     tools/score_alerts.py    scores an alert file against the labels
+    tools/seed_study.py      run_benchmark.py on ten seeds, with a summary of the spread
+    tools/contaminated_baseline.py  class calibration with one hidden manipulating account
+    tools/learned_sensitivity.py    the learned detector by episode rate and by feature group
+    tools/report_robustness.py      the three result files above -> FINDINGS_ROBUSTNESS.md
     examples/naive_detector.py  a short detector that shows the file formats
     data/sample/             one exported simulated session
 
@@ -208,6 +236,10 @@ results files hold aggregate statistics only.
 ## Limits
 
 - The firm's accounts are simulated. False-case rates on a real firm's flow will differ.
+- One author wrote the templates, the rules and their variants, the legitimate accounts and the
+  learned detector. Nothing here is validated against a confirmed case.
+- Manipulating accounts act 3 to 40 times per 30-minute session, far above the rates in the source
+  documents.
 - The recorded market does not react to the firm's orders.
 - The legitimate accounts and two of the templates use the same lot sizes on every market, so
   comparisons of depth multiples across contracts reflect that design (see `FINDINGS_REAL.md`).

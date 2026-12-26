@@ -1,0 +1,1212 @@
+{
+ "meta": {
+  "seed": 20261123,
+  "base_sessions": 30,
+  "test_sessions": 30,
+  "grid": [
+   0.02,
+   0.05,
+   0.1,
+   0.2,
+   0.3,
+   0.5,
+   1.0,
+   2.0
+  ],
+  "budget": 2.0,
+  "runtime_seconds": 87.0
+ },
+ "clean": {
+  "k_by_class": {
+   "basis": 0.02,
+   "exec": 0.2,
+   "mm": 0.3,
+   "prop": 0.1
+  },
+  "recall_faithful": 0.763,
+  "recall_evasive": 0.403,
+  "recall": {
+   "chen": [
+    340,
+    618
+   ],
+   "chen/evasive": [
+    17,
+    242
+   ],
+   "coscia": [
+    325,
+    333
+   ],
+   "coscia/evasive": [
+    82,
+    136
+   ],
+   "lebental": [
+    46,
+    130
+   ],
+   "lebental/evasive": [
+    5,
+    54
+   ],
+   "oystacher": [
+    476,
+    489
+   ],
+   "oystacher/evasive": [
+    154,
+    191
+   ],
+   "sarao": [
+    48,
+    48
+   ],
+   "sarao/evasive": [
+    3,
+    25
+   ]
+  },
+  "false_cases": {
+   "prop": 5
+  },
+  "false_per_100": 0.93
+ },
+ "contaminated": [
+  {
+   "k_by_class": {
+    "basis": 0.02,
+    "exec": 0.2,
+    "mm": 0.3,
+    "prop": 0.5
+   },
+   "recall_faithful": 0.378,
+   "recall_evasive": 0.017,
+   "recall": {
+    "chen": [
+     53,
+     618
+    ],
+    "chen/evasive": [
+     2,
+     242
+    ],
+    "coscia": [
+     154,
+     333
+    ],
+    "coscia/evasive": [
+     4,
+     136
+    ],
+    "lebental": [
+     17,
+     130
+    ],
+    "lebental/evasive": [
+     0,
+     54
+    ],
+    "oystacher": [
+     339,
+     489
+    ],
+    "oystacher/evasive": [
+     2,
+     191
+    ],
+    "sarao": [
+     48,
+     48
+    ],
+    "sarao/evasive": [
+     3,
+     25
+    ]
+   },
+   "false_cases": {},
+   "false_per_100": 0.0,
+   "account": "M_CHEN_HI",
+   "template": "chen",
+   "cls": "prop",
+   "clean_k": 0.1,
+   "k": 0.5,
+   "own_template_recall": {
+    "chen": [
+     53,
+     618
+    ],
+    "chen/evasive": [
+     2,
+     242
+    ]
+   }
+  },
+  {
+   "k_by_class": {
+    "basis": 0.02,
+    "exec": 0.2,
+    "mm": 0.3,
+    "prop": 0.3
+   },
+   "recall_faithful": 0.574,
+   "recall_evasive": 0.131,
+   "recall": {
+    "chen": [
+     140,
+     618
+    ],
+    "chen/evasive": [
+     4,
+     242
+    ],
+    "coscia": [
+     262,
+     333
+    ],
+    "coscia/evasive": [
+     25,
+     136
+    ],
+    "lebental": [
+     27,
+     130
+    ],
+    "lebental/evasive": [
+     0,
+     54
+    ],
+    "oystacher": [
+     451,
+     489
+    ],
+    "oystacher/evasive": [
+     53,
+     191
+    ],
+    "sarao": [
+     48,
+     48
+    ],
+    "sarao/evasive": [
+     3,
+     25
+    ]
+   },
+   "false_cases": {},
+   "false_per_100": 0.0,
+   "account": "M_CHEN_LO",
+   "template": "chen",
+   "cls": "prop",
+   "clean_k": 0.1,
+   "k": 0.3,
+   "own_template_recall": {
+    "chen": [
+     140,
+     618
+    ],
+    "chen/evasive": [
+     4,
+     242
+    ]
+   }
+  },
+  {
+   "k_by_class": {
+    "basis": 0.02,
+    "exec": 0.2,
+    "mm": 0.3,
+    "prop": 1.0
+   },
+   "recall_faithful": 0.127,
+   "recall_evasive": 0.008,
+   "recall": {
+    "chen": [
+     47,
+     618
+    ],
+    "chen/evasive": [
+     2,
+     242
+    ],
+    "coscia": [
+     6,
+     333
+    ],
+    "coscia/evasive": [
+     0,
+     136
+    ],
+    "lebental": [
+     13,
+     130
+    ],
+    "lebental/evasive": [
+     0,
+     54
+    ],
+    "oystacher": [
+     92,
+     489
+    ],
+    "oystacher/evasive": [
+     0,
+     191
+    ],
+    "sarao": [
+     48,
+     48
+    ],
+    "sarao/evasive": [
+     3,
+     25
+    ]
+   },
+   "false_cases": {},
+   "false_per_100": 0.0,
+   "account": "M_COSCIA",
+   "template": "coscia",
+   "cls": "prop",
+   "clean_k": 0.1,
+   "k": 1.0,
+   "own_template_recall": {
+    "coscia": [
+     6,
+     333
+    ],
+    "coscia/evasive": [
+     0,
+     136
+    ]
+   }
+  },
+  {
+   "k_by_class": {
+    "basis": 0.02,
+    "exec": 0.2,
+    "mm": 0.3,
+    "prop": 0.5
+   },
+   "recall_faithful": 0.378,
+   "recall_evasive": 0.017,
+   "recall": {
+    "chen": [
+     53,
+     618
+    ],
+    "chen/evasive": [
+     2,
+     242
+    ],
+    "coscia": [
+     154,
+     333
+    ],
+    "coscia/evasive": [
+     4,
+     136
+    ],
+    "lebental": [
+     17,
+     130
+    ],
+    "lebental/evasive": [
+     0,
+     54
+    ],
+    "oystacher": [
+     339,
+     489
+    ],
+    "oystacher/evasive": [
+     2,
+     191
+    ],
+    "sarao": [
+     48,
+     48
+    ],
+    "sarao/evasive": [
+     3,
+     25
+    ]
+   },
+   "false_cases": {},
+   "false_per_100": 0.0,
+   "account": "M_LEB",
+   "template": "lebental",
+   "cls": "prop",
+   "clean_k": 0.1,
+   "k": 0.5,
+   "own_template_recall": {
+    "lebental": [
+     17,
+     130
+    ],
+    "lebental/evasive": [
+     0,
+     54
+    ]
+   }
+  },
+  {
+   "k_by_class": {
+    "basis": 0.02,
+    "exec": 0.2,
+    "mm": 0.5,
+    "prop": 0.1
+   },
+   "recall_faithful": 0.731,
+   "recall_evasive": 0.4,
+   "recall": {
+    "chen": [
+     297,
+     618
+    ],
+    "chen/evasive": [
+     15,
+     242
+    ],
+    "coscia": [
+     325,
+     333
+    ],
+    "coscia/evasive": [
+     82,
+     136
+    ],
+    "lebental": [
+     36,
+     130
+    ],
+    "lebental/evasive": [
+     5,
+     54
+    ],
+    "oystacher": [
+     476,
+     489
+    ],
+    "oystacher/evasive": [
+     154,
+     191
+    ],
+    "sarao": [
+     48,
+     48
+    ],
+    "sarao/evasive": [
+     3,
+     25
+    ]
+   },
+   "false_cases": {
+    "prop": 5
+   },
+   "false_per_100": 0.93,
+   "account": "M_MM_CHEN",
+   "template": "chen",
+   "cls": "mm",
+   "clean_k": 0.3,
+   "k": 0.5,
+   "own_template_recall": {
+    "chen": [
+     297,
+     618
+    ],
+    "chen/evasive": [
+     15,
+     242
+    ]
+   }
+  },
+  {
+   "k_by_class": {
+    "basis": 0.02,
+    "exec": 0.2,
+    "mm": 0.3,
+    "prop": 0.1
+   },
+   "recall_faithful": 0.763,
+   "recall_evasive": 0.403,
+   "recall": {
+    "chen": [
+     340,
+     618
+    ],
+    "chen/evasive": [
+     17,
+     242
+    ],
+    "coscia": [
+     325,
+     333
+    ],
+    "coscia/evasive": [
+     82,
+     136
+    ],
+    "lebental": [
+     46,
+     130
+    ],
+    "lebental/evasive": [
+     5,
+     54
+    ],
+    "oystacher": [
+     476,
+     489
+    ],
+    "oystacher/evasive": [
+     154,
+     191
+    ],
+    "sarao": [
+     48,
+     48
+    ],
+    "sarao/evasive": [
+     3,
+     25
+    ]
+   },
+   "false_cases": {
+    "prop": 5
+   },
+   "false_per_100": 0.93,
+   "account": "M_MM_LEB",
+   "template": "lebental",
+   "cls": "mm",
+   "clean_k": 0.3,
+   "k": 0.3,
+   "own_template_recall": {
+    "lebental": [
+     46,
+     130
+    ],
+    "lebental/evasive": [
+     5,
+     54
+    ]
+   }
+  },
+  {
+   "k_by_class": {
+    "basis": 0.02,
+    "exec": 0.2,
+    "mm": 0.3,
+    "prop": 2.0
+   },
+   "recall_faithful": 0.067,
+   "recall_evasive": 0.008,
+   "recall": {
+    "chen": [
+     47,
+     618
+    ],
+    "chen/evasive": [
+     2,
+     242
+    ],
+    "coscia": [
+     0,
+     333
+    ],
+    "coscia/evasive": [
+     0,
+     136
+    ],
+    "lebental": [
+     13,
+     130
+    ],
+    "lebental/evasive": [
+     0,
+     54
+    ],
+    "oystacher": [
+     0,
+     489
+    ],
+    "oystacher/evasive": [
+     0,
+     191
+    ],
+    "sarao": [
+     48,
+     48
+    ],
+    "sarao/evasive": [
+     3,
+     25
+    ]
+   },
+   "false_cases": {},
+   "false_per_100": 0.0,
+   "account": "M_OYST",
+   "template": "oystacher",
+   "cls": "prop",
+   "clean_k": 0.1,
+   "k": 2.0,
+   "own_template_recall": {
+    "oystacher": [
+     0,
+     489
+    ],
+    "oystacher/evasive": [
+     0,
+     191
+    ]
+   }
+  },
+  {
+   "k_by_class": {
+    "basis": 0.02,
+    "exec": 0.2,
+    "mm": 0.3,
+    "prop": 2.0
+   },
+   "recall_faithful": 0.067,
+   "recall_evasive": 0.008,
+   "recall": {
+    "chen": [
+     47,
+     618
+    ],
+    "chen/evasive": [
+     2,
+     242
+    ],
+    "coscia": [
+     0,
+     333
+    ],
+    "coscia/evasive": [
+     0,
+     136
+    ],
+    "lebental": [
+     13,
+     130
+    ],
+    "lebental/evasive": [
+     0,
+     54
+    ],
+    "oystacher": [
+     0,
+     489
+    ],
+    "oystacher/evasive": [
+     0,
+     191
+    ],
+    "sarao": [
+     48,
+     48
+    ],
+    "sarao/evasive": [
+     3,
+     25
+    ]
+   },
+   "false_cases": {},
+   "false_per_100": 0.0,
+   "account": "M_SARAO",
+   "template": "sarao",
+   "cls": "prop",
+   "clean_k": 0.1,
+   "k": 2.0,
+   "own_template_recall": {
+    "sarao": [
+     48,
+     48
+    ],
+    "sarao/evasive": [
+     3,
+     25
+    ]
+   }
+  }
+ ],
+ "robust_clean": {
+  "k_by_class": {
+   "basis": 0.02,
+   "exec": 0.2,
+   "mm": 0.2,
+   "prop": 0.1
+  },
+  "recall_faithful": 0.8,
+  "recall_evasive": 0.407,
+  "recall": {
+   "chen": [
+    391,
+    618
+   ],
+   "chen/evasive": [
+    20,
+    242
+   ],
+   "coscia": [
+    325,
+    333
+   ],
+   "coscia/evasive": [
+    82,
+    136
+   ],
+   "lebental": [
+    54,
+    130
+   ],
+   "lebental/evasive": [
+    5,
+    54
+   ],
+   "oystacher": [
+    476,
+    489
+   ],
+   "oystacher/evasive": [
+    154,
+    191
+   ],
+   "sarao": [
+    48,
+    48
+   ],
+   "sarao/evasive": [
+    3,
+    25
+   ]
+  },
+  "false_cases": {
+   "mm": 6,
+   "prop": 5
+  },
+  "false_per_100": 2.04,
+  "set_aside": {
+   "basis": [
+    null,
+    0
+   ],
+   "exec": [
+    null,
+    0
+   ],
+   "mm": [
+    "MM_SKEW_SLOW_1",
+    5
+   ],
+   "prop": [
+    "DISC_2",
+    1
+   ]
+  }
+ },
+ "robust_contaminated": [
+  {
+   "k_by_class": {
+    "basis": 0.02,
+    "exec": 0.2,
+    "mm": 0.2,
+    "prop": 0.1
+   },
+   "recall_faithful": 0.8,
+   "recall_evasive": 0.407,
+   "recall": {
+    "chen": [
+     391,
+     618
+    ],
+    "chen/evasive": [
+     20,
+     242
+    ],
+    "coscia": [
+     325,
+     333
+    ],
+    "coscia/evasive": [
+     82,
+     136
+    ],
+    "lebental": [
+     54,
+     130
+    ],
+    "lebental/evasive": [
+     5,
+     54
+    ],
+    "oystacher": [
+     476,
+     489
+    ],
+    "oystacher/evasive": [
+     154,
+     191
+    ],
+    "sarao": [
+     48,
+     48
+    ],
+    "sarao/evasive": [
+     3,
+     25
+    ]
+   },
+   "false_cases": {
+    "mm": 6,
+    "prop": 5
+   },
+   "false_per_100": 2.04,
+   "account": "M_CHEN_HI",
+   "cls": "prop",
+   "k": 0.1,
+   "set_aside": "M_CHEN_HI",
+   "set_aside_cases": 30,
+   "set_aside_is_the_manipulator": true
+  },
+  {
+   "k_by_class": {
+    "basis": 0.02,
+    "exec": 0.2,
+    "mm": 0.2,
+    "prop": 0.1
+   },
+   "recall_faithful": 0.8,
+   "recall_evasive": 0.407,
+   "recall": {
+    "chen": [
+     391,
+     618
+    ],
+    "chen/evasive": [
+     20,
+     242
+    ],
+    "coscia": [
+     325,
+     333
+    ],
+    "coscia/evasive": [
+     82,
+     136
+    ],
+    "lebental": [
+     54,
+     130
+    ],
+    "lebental/evasive": [
+     5,
+     54
+    ],
+    "oystacher": [
+     476,
+     489
+    ],
+    "oystacher/evasive": [
+     154,
+     191
+    ],
+    "sarao": [
+     48,
+     48
+    ],
+    "sarao/evasive": [
+     3,
+     25
+    ]
+   },
+   "false_cases": {
+    "mm": 6,
+    "prop": 5
+   },
+   "false_per_100": 2.04,
+   "account": "M_CHEN_LO",
+   "cls": "prop",
+   "k": 0.1,
+   "set_aside": "M_CHEN_LO",
+   "set_aside_cases": 10,
+   "set_aside_is_the_manipulator": true
+  },
+  {
+   "k_by_class": {
+    "basis": 0.02,
+    "exec": 0.2,
+    "mm": 0.2,
+    "prop": 0.1
+   },
+   "recall_faithful": 0.8,
+   "recall_evasive": 0.407,
+   "recall": {
+    "chen": [
+     391,
+     618
+    ],
+    "chen/evasive": [
+     20,
+     242
+    ],
+    "coscia": [
+     325,
+     333
+    ],
+    "coscia/evasive": [
+     82,
+     136
+    ],
+    "lebental": [
+     54,
+     130
+    ],
+    "lebental/evasive": [
+     5,
+     54
+    ],
+    "oystacher": [
+     476,
+     489
+    ],
+    "oystacher/evasive": [
+     154,
+     191
+    ],
+    "sarao": [
+     48,
+     48
+    ],
+    "sarao/evasive": [
+     3,
+     25
+    ]
+   },
+   "false_cases": {
+    "mm": 6,
+    "prop": 5
+   },
+   "false_per_100": 2.04,
+   "account": "M_COSCIA",
+   "cls": "prop",
+   "k": 0.1,
+   "set_aside": "M_COSCIA",
+   "set_aside_cases": 30,
+   "set_aside_is_the_manipulator": true
+  },
+  {
+   "k_by_class": {
+    "basis": 0.02,
+    "exec": 0.2,
+    "mm": 0.2,
+    "prop": 0.1
+   },
+   "recall_faithful": 0.8,
+   "recall_evasive": 0.407,
+   "recall": {
+    "chen": [
+     391,
+     618
+    ],
+    "chen/evasive": [
+     20,
+     242
+    ],
+    "coscia": [
+     325,
+     333
+    ],
+    "coscia/evasive": [
+     82,
+     136
+    ],
+    "lebental": [
+     54,
+     130
+    ],
+    "lebental/evasive": [
+     5,
+     54
+    ],
+    "oystacher": [
+     476,
+     489
+    ],
+    "oystacher/evasive": [
+     154,
+     191
+    ],
+    "sarao": [
+     48,
+     48
+    ],
+    "sarao/evasive": [
+     3,
+     25
+    ]
+   },
+   "false_cases": {
+    "mm": 6,
+    "prop": 5
+   },
+   "false_per_100": 2.04,
+   "account": "M_LEB",
+   "cls": "prop",
+   "k": 0.1,
+   "set_aside": "M_LEB",
+   "set_aside_cases": 19,
+   "set_aside_is_the_manipulator": true
+  },
+  {
+   "k_by_class": {
+    "basis": 0.02,
+    "exec": 0.2,
+    "mm": 0.3,
+    "prop": 0.1
+   },
+   "recall_faithful": 0.763,
+   "recall_evasive": 0.403,
+   "recall": {
+    "chen": [
+     340,
+     618
+    ],
+    "chen/evasive": [
+     17,
+     242
+    ],
+    "coscia": [
+     325,
+     333
+    ],
+    "coscia/evasive": [
+     82,
+     136
+    ],
+    "lebental": [
+     46,
+     130
+    ],
+    "lebental/evasive": [
+     5,
+     54
+    ],
+    "oystacher": [
+     476,
+     489
+    ],
+    "oystacher/evasive": [
+     154,
+     191
+    ],
+    "sarao": [
+     48,
+     48
+    ],
+    "sarao/evasive": [
+     3,
+     25
+    ]
+   },
+   "false_cases": {
+    "prop": 5
+   },
+   "false_per_100": 0.93,
+   "account": "M_MM_CHEN",
+   "cls": "mm",
+   "k": 0.3,
+   "set_aside": "M_MM_CHEN",
+   "set_aside_cases": 12,
+   "set_aside_is_the_manipulator": true
+  },
+  {
+   "k_by_class": {
+    "basis": 0.02,
+    "exec": 0.2,
+    "mm": 0.3,
+    "prop": 0.1
+   },
+   "recall_faithful": 0.763,
+   "recall_evasive": 0.403,
+   "recall": {
+    "chen": [
+     340,
+     618
+    ],
+    "chen/evasive": [
+     17,
+     242
+    ],
+    "coscia": [
+     325,
+     333
+    ],
+    "coscia/evasive": [
+     82,
+     136
+    ],
+    "lebental": [
+     46,
+     130
+    ],
+    "lebental/evasive": [
+     5,
+     54
+    ],
+    "oystacher": [
+     476,
+     489
+    ],
+    "oystacher/evasive": [
+     154,
+     191
+    ],
+    "sarao": [
+     48,
+     48
+    ],
+    "sarao/evasive": [
+     3,
+     25
+    ]
+   },
+   "false_cases": {
+    "prop": 5
+   },
+   "false_per_100": 0.93,
+   "account": "M_MM_LEB",
+   "cls": "mm",
+   "k": 0.3,
+   "set_aside": "M_MM_LEB",
+   "set_aside_cases": 3,
+   "set_aside_is_the_manipulator": true
+  },
+  {
+   "k_by_class": {
+    "basis": 0.02,
+    "exec": 0.2,
+    "mm": 0.2,
+    "prop": 0.1
+   },
+   "recall_faithful": 0.8,
+   "recall_evasive": 0.407,
+   "recall": {
+    "chen": [
+     391,
+     618
+    ],
+    "chen/evasive": [
+     20,
+     242
+    ],
+    "coscia": [
+     325,
+     333
+    ],
+    "coscia/evasive": [
+     82,
+     136
+    ],
+    "lebental": [
+     54,
+     130
+    ],
+    "lebental/evasive": [
+     5,
+     54
+    ],
+    "oystacher": [
+     476,
+     489
+    ],
+    "oystacher/evasive": [
+     154,
+     191
+    ],
+    "sarao": [
+     48,
+     48
+    ],
+    "sarao/evasive": [
+     3,
+     25
+    ]
+   },
+   "false_cases": {
+    "mm": 6,
+    "prop": 5
+   },
+   "false_per_100": 2.04,
+   "account": "M_OYST",
+   "cls": "prop",
+   "k": 0.1,
+   "set_aside": "M_OYST",
+   "set_aside_cases": 30,
+   "set_aside_is_the_manipulator": true
+  },
+  {
+   "k_by_class": {
+    "basis": 0.02,
+    "exec": 0.2,
+    "mm": 0.2,
+    "prop": 0.1
+   },
+   "recall_faithful": 0.8,
+   "recall_evasive": 0.407,
+   "recall": {
+    "chen": [
+     391,
+     618
+    ],
+    "chen/evasive": [
+     20,
+     242
+    ],
+    "coscia": [
+     325,
+     333
+    ],
+    "coscia/evasive": [
+     82,
+     136
+    ],
+    "lebental": [
+     54,
+     130
+    ],
+    "lebental/evasive": [
+     5,
+     54
+    ],
+    "oystacher": [
+     476,
+     489
+    ],
+    "oystacher/evasive": [
+     154,
+     191
+    ],
+    "sarao": [
+     48,
+     48
+    ],
+    "sarao/evasive": [
+     3,
+     25
+    ]
+   },
+   "false_cases": {
+    "mm": 6,
+    "prop": 5
+   },
+   "false_per_100": 2.04,
+   "account": "M_SARAO",
+   "cls": "prop",
+   "k": 0.1,
+   "set_aside": "M_SARAO",
+   "set_aside_cases": 27,
+   "set_aside_is_the_manipulator": true
+  }
+ ]
+}

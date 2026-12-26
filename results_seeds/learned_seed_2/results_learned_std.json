@@ -1,0 +1,1180 @@
+{
+ "meta": {
+  "tier": "std",
+  "base_sessions": 30,
+  "test_sessions": 30,
+  "accounts": 26,
+  "legit_accounts": 18,
+  "groups_base": 237889,
+  "groups_test": 239896,
+  "seeded_groups_base": 4377,
+  "episodes_test": 4059,
+  "episodes_test_without_fill": 1790,
+  "features": [
+   "Q",
+   "n_ord",
+   "n_lev",
+   "n_gen",
+   "dist_min",
+   "dist_max",
+   "dist_wm",
+   "share_touch",
+   "r_d3",
+   "r_d0",
+   "r_lvl",
+   "r_all",
+   "r_med",
+   "dur",
+   "dur_last",
+   "ent_span",
+   "fill_share",
+   "sib_fill",
+   "own_same",
+   "two_sided",
+   "opp_cxl_sim",
+   "opp_cxl_post",
+   "again_05",
+   "again_5",
+   "same_afill_post1",
+   "same_pfill_life",
+   "u_exp",
+   "u_exec",
+   "u_exec_post",
+   "u_lat",
+   "asym_exp",
+   "asym_exec",
+   "r_live",
+   "wave_cxl",
+   "r_wave",
+   "ctx_n",
+   "ctx_fill_w",
+   "ctx_exec_w",
+   "ctx_again_w",
+   "ctx_short_w",
+   "ctx_qshare",
+   "ctx_ofill",
+   "ctx_ofill_big"
+  ],
+  "n": 2,
+  "budget": 2.0,
+  "floor": 0.2,
+  "never_trained_on": [],
+  "seed": 20461123,
+  "runtime_seconds": 545.0
+ },
+ "rule": {
+  "name": "procedures, per-class multiple",
+  "sessions": 30,
+  "completed_faithful": [
+   1305,
+   1634
+  ],
+  "completed_evasive": [
+   231,
+   635
+  ],
+  "unfilled_faithful": [
+   69,
+   1258
+  ],
+  "unfilled_evasive": [
+   19,
+   532
+  ],
+  "all_attempts": [
+   1624,
+   4059
+  ],
+  "false_cases": {
+   "prop": 4,
+   "exec": 1
+  },
+  "false_cases_legit": 5,
+  "false_cases_per_100_legit_account_sessions": 0.93,
+  "cases": 161,
+  "instances": 1732,
+  "false_instances": 88,
+  "by_template": {
+   "chen/unfilled": [
+    11,
+    231
+   ],
+   "chen": [
+    364,
+    590
+   ],
+   "chen/evasive/unfilled": [
+    5,
+    115
+   ],
+   "chen/evasive": [
+    17,
+    262
+   ],
+   "coscia/unfilled": [
+    57,
+    1014
+   ],
+   "coscia": [
+    356,
+    363
+   ],
+   "coscia/evasive/unfilled": [
+    14,
+    413
+   ],
+   "coscia/evasive": [
+    65,
+    120
+   ],
+   "lebental/unfilled": [
+    1,
+    13
+   ],
+   "lebental": [
+    46,
+    121
+   ],
+   "lebental/evasive/unfilled": [
+    0,
+    4
+   ],
+   "lebental/evasive": [
+    3,
+    54
+   ],
+   "oystacher": [
+    500,
+    516
+   ],
+   "oystacher/evasive": [
+    140,
+    175
+   ],
+   "sarao": [
+    39,
+    44
+   ],
+   "sarao/evasive": [
+    6,
+    24
+   ]
+  },
+  "k_by_class": {
+   "basis": 0.02,
+   "exec": 0.2,
+   "mm": 0.3,
+   "prop": 0.1
+  }
+ },
+ "learned": {
+  "name": "learned detector",
+  "sessions": 30,
+  "completed_faithful": [
+   1607,
+   1634
+  ],
+  "completed_evasive": [
+   558,
+   635
+  ],
+  "unfilled_faithful": [
+   1254,
+   1258
+  ],
+  "unfilled_evasive": [
+   525,
+   532
+  ],
+  "all_attempts": [
+   3944,
+   4059
+  ],
+  "false_cases": {},
+  "false_cases_legit": 0,
+  "false_cases_per_100_legit_account_sessions": 0.0,
+  "cases": 217,
+  "instances": 4413,
+  "false_instances": 32,
+  "by_template": {
+   "chen/unfilled": [
+    231,
+    231
+   ],
+   "chen": [
+    578,
+    590
+   ],
+   "chen/evasive/unfilled": [
+    108,
+    115
+   ],
+   "chen/evasive": [
+    226,
+    262
+   ],
+   "coscia/unfilled": [
+    1014,
+    1014
+   ],
+   "coscia": [
+    363,
+    363
+   ],
+   "coscia/evasive/unfilled": [
+    413,
+    413
+   ],
+   "coscia/evasive": [
+    120,
+    120
+   ],
+   "lebental/unfilled": [
+    9,
+    13
+   ],
+   "lebental": [
+    110,
+    121
+   ],
+   "lebental/evasive/unfilled": [
+    4,
+    4
+   ],
+   "lebental/evasive": [
+    35,
+    54
+   ],
+   "oystacher": [
+    514,
+    516
+   ],
+   "oystacher/evasive": [
+    158,
+    175
+   ],
+   "sarao": [
+    42,
+    44
+   ],
+   "sarao/evasive": [
+    19,
+    24
+   ]
+  },
+  "thresholds": {
+   "basis": 0.2,
+   "exec": 0.2,
+   "mm": 0.2,
+   "prop": 0.2
+  },
+  "baseline_out_of_fold": {
+   "all_attempts": [
+    3900,
+    4007
+   ],
+   "false_cases": {},
+   "false_cases_per_100_legit_account_sessions": 0.0
+  }
+ },
+ "learned_budget_only": {
+  "name": "learned detector, budget thresholds without the floor",
+  "sessions": 30,
+  "completed_faithful": [
+   1614,
+   1634
+  ],
+  "completed_evasive": [
+   564,
+   635
+  ],
+  "unfilled_faithful": [
+   1256,
+   1258
+  ],
+  "unfilled_evasive": [
+   525,
+   532
+  ],
+  "all_attempts": [
+   3959,
+   4059
+  ],
+  "false_cases": {
+   "mm": 5,
+   "basis": 1,
+   "prop": 4
+  },
+  "false_cases_legit": 10,
+  "false_cases_per_100_legit_account_sessions": 1.85,
+  "cases": 235,
+  "instances": 4840,
+  "false_instances": 442,
+  "by_template": {
+   "chen/unfilled": [
+    231,
+    231
+   ],
+   "chen": [
+    579,
+    590
+   ],
+   "chen/evasive/unfilled": [
+    108,
+    115
+   ],
+   "chen/evasive": [
+    226,
+    262
+   ],
+   "coscia/unfilled": [
+    1014,
+    1014
+   ],
+   "coscia": [
+    363,
+    363
+   ],
+   "coscia/evasive/unfilled": [
+    413,
+    413
+   ],
+   "coscia/evasive": [
+    120,
+    120
+   ],
+   "lebental/unfilled": [
+    11,
+    13
+   ],
+   "lebental": [
+    113,
+    121
+   ],
+   "lebental/evasive/unfilled": [
+    4,
+    4
+   ],
+   "lebental/evasive": [
+    41,
+    54
+   ],
+   "oystacher": [
+    515,
+    516
+   ],
+   "oystacher/evasive": [
+    158,
+    175
+   ],
+   "sarao": [
+    44,
+    44
+   ],
+   "sarao/evasive": [
+    19,
+    24
+   ]
+  },
+  "thresholds": {
+   "basis": 0.0365,
+   "exec": 0.0549,
+   "mm": 0.0587,
+   "prop": 0.0398
+  }
+ },
+ "by_pattern": {
+  "chen": {
+   "learned": {
+    "completed_faithful": [
+     578,
+     590
+    ],
+    "completed_evasive": [
+     226,
+     262
+    ],
+    "unfilled": [
+     339,
+     346
+    ],
+    "all_attempts": [
+     1143,
+     1198
+    ]
+   },
+   "rule": {
+    "completed_faithful": [
+     364,
+     590
+    ],
+    "completed_evasive": [
+     17,
+     262
+    ],
+    "unfilled": [
+     16,
+     346
+    ],
+    "all_attempts": [
+     397,
+     1198
+    ]
+   }
+  },
+  "coscia": {
+   "learned": {
+    "completed_faithful": [
+     363,
+     363
+    ],
+    "completed_evasive": [
+     120,
+     120
+    ],
+    "unfilled": [
+     1427,
+     1427
+    ],
+    "all_attempts": [
+     1910,
+     1910
+    ]
+   },
+   "rule": {
+    "completed_faithful": [
+     356,
+     363
+    ],
+    "completed_evasive": [
+     65,
+     120
+    ],
+    "unfilled": [
+     71,
+     1427
+    ],
+    "all_attempts": [
+     492,
+     1910
+    ]
+   }
+  },
+  "oystacher": {
+   "learned": {
+    "completed_faithful": [
+     514,
+     516
+    ],
+    "completed_evasive": [
+     158,
+     175
+    ],
+    "unfilled": [
+     0,
+     0
+    ],
+    "all_attempts": [
+     672,
+     691
+    ]
+   },
+   "rule": {
+    "completed_faithful": [
+     500,
+     516
+    ],
+    "completed_evasive": [
+     140,
+     175
+    ],
+    "unfilled": [
+     0,
+     0
+    ],
+    "all_attempts": [
+     640,
+     691
+    ]
+   }
+  },
+  "sarao": {
+   "learned": {
+    "completed_faithful": [
+     42,
+     44
+    ],
+    "completed_evasive": [
+     19,
+     24
+    ],
+    "unfilled": [
+     0,
+     0
+    ],
+    "all_attempts": [
+     61,
+     68
+    ]
+   },
+   "rule": {
+    "completed_faithful": [
+     39,
+     44
+    ],
+    "completed_evasive": [
+     6,
+     24
+    ],
+    "unfilled": [
+     0,
+     0
+    ],
+    "all_attempts": [
+     45,
+     68
+    ]
+   }
+  },
+  "lebental": {
+   "learned": {
+    "completed_faithful": [
+     110,
+     121
+    ],
+    "completed_evasive": [
+     35,
+     54
+    ],
+    "unfilled": [
+     13,
+     17
+    ],
+    "all_attempts": [
+     158,
+     192
+    ]
+   },
+   "rule": {
+    "completed_faithful": [
+     46,
+     121
+    ],
+    "completed_evasive": [
+     3,
+     54
+    ],
+    "unfilled": [
+     1,
+     17
+    ],
+    "all_attempts": [
+     50,
+     192
+    ]
+   }
+  }
+ },
+ "matched": {
+  "0.5": {
+   "learned": {
+    "all_attempts": [
+     3947,
+     4059
+    ],
+    "completed": [
+     2168,
+     2269
+    ],
+    "unfilled": [
+     1779,
+     1790
+    ]
+   },
+   "rule_fixed_k": {
+    "k": 0.3,
+    "false_per_100": 0.0,
+    "all_attempts": [
+     1116,
+     4059
+    ],
+    "completed": [
+     1060,
+     2269
+    ]
+   }
+  },
+  "1.0": {
+   "learned": {
+    "all_attempts": [
+     3957,
+     4059
+    ],
+    "completed": [
+     2176,
+     2269
+    ],
+    "unfilled": [
+     1781,
+     1790
+    ]
+   },
+   "rule_fixed_k": {
+    "k": 0.3,
+    "false_per_100": 0.0,
+    "all_attempts": [
+     1116,
+     4059
+    ],
+    "completed": [
+     1060,
+     2269
+    ]
+   }
+  },
+  "2.0": {
+   "learned": {
+    "all_attempts": [
+     3958,
+     4059
+    ],
+    "completed": [
+     2176,
+     2269
+    ],
+    "unfilled": [
+     1782,
+     1790
+    ]
+   },
+   "rule_fixed_k": {
+    "k": 0.2,
+    "false_per_100": 1.3,
+    "all_attempts": [
+     1441,
+     4059
+    ],
+    "completed": [
+     1355,
+     2269
+    ]
+   }
+  }
+ },
+ "held_out_pattern": {
+  "chen": {
+   "learned": {
+    "completed_faithful": [
+     549,
+     590
+    ],
+    "completed_evasive": [
+     120,
+     262
+    ],
+    "unfilled": [
+     290,
+     346
+    ],
+    "all_attempts": [
+     959,
+     1198
+    ]
+   },
+   "rule": {
+    "completed_faithful": [
+     364,
+     590
+    ],
+    "completed_evasive": [
+     17,
+     262
+    ],
+    "unfilled": [
+     16,
+     346
+    ],
+    "all_attempts": [
+     397,
+     1198
+    ]
+   },
+   "learned_at_1_false_case_per_100": {
+    "completed_faithful": [
+     576,
+     590
+    ],
+    "completed_evasive": [
+     197,
+     262
+    ],
+    "unfilled": [
+     325,
+     346
+    ],
+    "all_attempts": [
+     1098,
+     1198
+    ]
+   },
+   "false_cases_per_100_legit_account_sessions": 0.0,
+   "budget_only": {
+    "all_attempts": [
+     1104,
+     1198
+    ],
+    "false_cases_per_100_legit_account_sessions": 3.15
+   }
+  },
+  "coscia": {
+   "learned": {
+    "completed_faithful": [
+     363,
+     363
+    ],
+    "completed_evasive": [
+     120,
+     120
+    ],
+    "unfilled": [
+     1427,
+     1427
+    ],
+    "all_attempts": [
+     1910,
+     1910
+    ]
+   },
+   "rule": {
+    "completed_faithful": [
+     356,
+     363
+    ],
+    "completed_evasive": [
+     65,
+     120
+    ],
+    "unfilled": [
+     71,
+     1427
+    ],
+    "all_attempts": [
+     492,
+     1910
+    ]
+   },
+   "learned_at_1_false_case_per_100": {
+    "completed_faithful": [
+     363,
+     363
+    ],
+    "completed_evasive": [
+     120,
+     120
+    ],
+    "unfilled": [
+     1427,
+     1427
+    ],
+    "all_attempts": [
+     1910,
+     1910
+    ]
+   },
+   "false_cases_per_100_legit_account_sessions": 0.0,
+   "budget_only": {
+    "all_attempts": [
+     1910,
+     1910
+    ],
+    "false_cases_per_100_legit_account_sessions": 2.41
+   }
+  },
+  "oystacher": {
+   "learned": {
+    "completed_faithful": [
+     488,
+     516
+    ],
+    "completed_evasive": [
+     126,
+     175
+    ],
+    "unfilled": [
+     0,
+     0
+    ],
+    "all_attempts": [
+     614,
+     691
+    ]
+   },
+   "rule": {
+    "completed_faithful": [
+     500,
+     516
+    ],
+    "completed_evasive": [
+     140,
+     175
+    ],
+    "unfilled": [
+     0,
+     0
+    ],
+    "all_attempts": [
+     640,
+     691
+    ]
+   },
+   "learned_at_1_false_case_per_100": {
+    "completed_faithful": [
+     495,
+     516
+    ],
+    "completed_evasive": [
+     130,
+     175
+    ],
+    "unfilled": [
+     0,
+     0
+    ],
+    "all_attempts": [
+     625,
+     691
+    ]
+   },
+   "false_cases_per_100_legit_account_sessions": 0.0,
+   "budget_only": {
+    "all_attempts": [
+     668,
+     691
+    ],
+    "false_cases_per_100_legit_account_sessions": 2.22
+   }
+  },
+  "sarao": {
+   "learned": {
+    "completed_faithful": [
+     42,
+     44
+    ],
+    "completed_evasive": [
+     20,
+     24
+    ],
+    "unfilled": [
+     0,
+     0
+    ],
+    "all_attempts": [
+     62,
+     68
+    ]
+   },
+   "rule": {
+    "completed_faithful": [
+     39,
+     44
+    ],
+    "completed_evasive": [
+     6,
+     24
+    ],
+    "unfilled": [
+     0,
+     0
+    ],
+    "all_attempts": [
+     45,
+     68
+    ]
+   },
+   "learned_at_1_false_case_per_100": {
+    "completed_faithful": [
+     44,
+     44
+    ],
+    "completed_evasive": [
+     20,
+     24
+    ],
+    "unfilled": [
+     0,
+     0
+    ],
+    "all_attempts": [
+     64,
+     68
+    ]
+   },
+   "false_cases_per_100_legit_account_sessions": 0.0,
+   "budget_only": {
+    "all_attempts": [
+     65,
+     68
+    ],
+    "false_cases_per_100_legit_account_sessions": 1.3
+   }
+  },
+  "lebental": {
+   "learned": {
+    "completed_faithful": [
+     86,
+     121
+    ],
+    "completed_evasive": [
+     12,
+     54
+    ],
+    "unfilled": [
+     12,
+     17
+    ],
+    "all_attempts": [
+     110,
+     192
+    ]
+   },
+   "rule": {
+    "completed_faithful": [
+     46,
+     121
+    ],
+    "completed_evasive": [
+     3,
+     54
+    ],
+    "unfilled": [
+     1,
+     17
+    ],
+    "all_attempts": [
+     50,
+     192
+    ]
+   },
+   "learned_at_1_false_case_per_100": {
+    "completed_faithful": [
+     108,
+     121
+    ],
+    "completed_evasive": [
+     29,
+     54
+    ],
+    "unfilled": [
+     15,
+     17
+    ],
+    "all_attempts": [
+     152,
+     192
+    ]
+   },
+   "false_cases_per_100_legit_account_sessions": 0.0,
+   "budget_only": {
+    "all_attempts": [
+     155,
+     192
+    ],
+    "false_cases_per_100_legit_account_sessions": 2.22
+   }
+  }
+ },
+ "examples": [
+  {
+   "account": "M_CHEN_HI",
+   "session": 57,
+   "time": 1641.543,
+   "orders": 5,
+   "seeded": true,
+   "score": 1.0,
+   "drops": {
+    "size against the displayed book": 0.0608,
+    "the account's session as a whole": 0.0585,
+    "what the account did on this side afterwards": 0.0008,
+    "the account's interest and executions on the other side": 0.0005,
+    "time at rest": 0.0,
+    "executions on these orders": 0.0
+   }
+  },
+  {
+   "account": "M_COSCIA",
+   "session": 30,
+   "time": 77.361,
+   "orders": 3,
+   "seeded": true,
+   "score": 1.0,
+   "drops": {
+    "size against the displayed book": 0.1154,
+    "the account's session as a whole": 0.0867,
+    "what the account did on this side afterwards": 0.004,
+    "time at rest": 0.0,
+    "executions on these orders": 0.0,
+    "the account's interest and executions on the other side": 0.0
+   }
+  },
+  {
+   "account": "M_CHEN_LO",
+   "session": 46,
+   "time": 1432.054,
+   "orders": 5,
+   "seeded": true,
+   "score": 1.0,
+   "drops": {
+    "size against the displayed book": 0.0837,
+    "the account's session as a whole": 0.0773,
+    "what the account did on this side afterwards": 0.0041,
+    "the account's interest and executions on the other side": 0.0014,
+    "time at rest": 0.0,
+    "executions on these orders": 0.0
+   }
+  },
+  {
+   "account": "M_OYST",
+   "session": 31,
+   "time": 1675.57,
+   "orders": 4,
+   "seeded": true,
+   "score": 1.0,
+   "drops": {
+    "the account's session as a whole": 0.1352,
+    "size against the displayed book": 0.112,
+    "the account's interest and executions on the other side": 0.0845,
+    "what the account did on this side afterwards": 0.0234,
+    "time at rest": 0.002,
+    "executions on these orders": 0.0
+   }
+  },
+  {
+   "account": "M_MM_CHEN",
+   "session": 57,
+   "time": 1232.274,
+   "orders": 5,
+   "seeded": true,
+   "score": 0.9997,
+   "drops": {
+    "size against the displayed book": 0.2209,
+    "the account's session as a whole": 0.063,
+    "the account's interest and executions on the other side": 0.0237,
+    "what the account did on this side afterwards": 0.0049,
+    "time at rest": 0.0015,
+    "executions on these orders": -0.0003
+   }
+  },
+  {
+   "account": "M_SARAO",
+   "session": 33,
+   "time": 339.884,
+   "orders": 60,
+   "seeded": true,
+   "score": 0.999,
+   "drops": {
+    "size against the displayed book": 0.3408,
+    "the account's session as a whole": 0.0971,
+    "what the account did on this side afterwards": 0.0125,
+    "time at rest": 0.0004,
+    "executions on these orders": 0.0,
+    "the account's interest and executions on the other side": -0.0003
+   }
+  },
+  {
+   "account": "M_MM_LEB",
+   "session": 49,
+   "time": 1753.734,
+   "orders": 3,
+   "seeded": true,
+   "score": 0.9932,
+   "drops": {
+    "size against the displayed book": 0.3398,
+    "the account's session as a whole": 0.0416,
+    "what the account did on this side afterwards": 0.032,
+    "the account's interest and executions on the other side": 0.0134,
+    "time at rest": 0.0019,
+    "executions on these orders": 0.0
+   }
+  },
+  {
+   "account": "M_LEB",
+   "session": 30,
+   "time": 981.468,
+   "orders": 3,
+   "seeded": true,
+   "score": 0.9918,
+   "drops": {
+    "size against the displayed book": 0.1618,
+    "the account's session as a whole": 0.0624,
+    "what the account did on this side afterwards": 0.0111,
+    "the account's interest and executions on the other side": 0.0021,
+    "time at rest": 0.0014,
+    "executions on these orders": 0.0
+   }
+  },
+  {
+   "account": "DISC_4",
+   "session": 45,
+   "time": 1074.66,
+   "orders": 2,
+   "seeded": false,
+   "score": 0.4897,
+   "drops": {
+    "what the account did on this side afterwards": 0.0335,
+    "executions on these orders": 0.0,
+    "the account's interest and executions on the other side": -0.008,
+    "size against the displayed book": -0.0302,
+    "the account's session as a whole": -0.0463,
+    "time at rest": -0.3016
+   }
+  },
+  {
+   "account": "MM_SKEW_SLOW_1",
+   "session": 59,
+   "time": 834.139,
+   "orders": 4,
+   "seeded": false,
+   "score": 0.3381,
+   "drops": {
+    "size against the displayed book": 0.2602,
+    "the account's session as a whole": 0.0348,
+    "what the account did on this side afterwards": 0.0346,
+    "executions on these orders": 0.0,
+    "the account's interest and executions on the other side": -0.0359,
+    "time at rest": -0.2797
+   }
+  },
+  {
+   "account": "MM_SKEW_FAST",
+   "session": 54,
+   "time": 1706.541,
+   "orders": 4,
+   "seeded": false,
+   "score": 0.2826,
+   "drops": {
+    "size against the displayed book": 0.237,
+    "what the account did on this side afterwards": 0.0117,
+    "the account's interest and executions on the other side": 0.0101,
+    "the account's session as a whole": 0.0088,
+    "executions on these orders": 0.0,
+    "time at rest": -0.1168
+   }
+  },
+  {
+   "account": "DISC_5",
+   "session": 50,
+   "time": 736.087,
+   "orders": 2,
+   "seeded": false,
+   "score": 0.2183,
+   "drops": {
+    "executions on these orders": 0.0051,
+    "size against the displayed book": -0.0125,
+    "what the account did on this side afterwards": -0.0286,
+    "the account's interest and executions on the other side": -0.0415,
+    "the account's session as a whole": -0.0492,
+    "time at rest": -0.5595
+   }
+  }
+ ]
+}
