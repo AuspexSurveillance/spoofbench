@@ -87,7 +87,7 @@ Every number is generated from results_real/*.json and results/results.json.
 
 ## Caveat on comparing multiples across contracts
 
-The firm's accounts use the same lot sizes on every market. Multiplying each class multiple by the median displayed quantity within three ticks gives thresholds of roughly 20 to 110 lots on all three markets (apart from discretionary accounts on ES, where only the 5-lot floor applies). The two-orders-of-magnitude gap in multiples between ZN and ES therefore mirrors the gap in depth. The conclusion that a multiple cannot be carried between instruments stands; the size of the gap is a property of this design.
+The firm's accounts use the same lot sizes on every market. Multiplying each class multiple by the median displayed quantity within three ticks gives thresholds of roughly 20 to 110 lots on all three markets (apart from discretionary accounts on ES, where only the 5-lot floor applies). The gap in multiples between ZN and ES (200-fold for market making, 60-fold for execution) therefore mirrors the gap in depth. The conclusion that a multiple cannot be carried between instruments stands; the size of the gap is a property of this design.
 
 ## Fill-ratio test on a thin book: the change the paper proposed, now tested (ES)
 

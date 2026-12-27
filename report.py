@@ -7,7 +7,7 @@ L = []
 def row(r):
     return f"{r['name']:<40} recall {pct(r['recall_faithful']):>6} | evasive {pct(r['recall_evasive']):>6} | cases/session {r['cases_per_session']:>5} | false cases per 100 legit account-sessions {r['false_cases_per_100_legit_account_sessions']:>5}"
 REAL = "instrument" in M
-L += [f"# spoofbench results: {M['instrument']} replay" if REAL else "# spoofbench v0.1 results", "",
+L += [f"# spoofbench results: {M['instrument']} replay" if REAL else "# spoofbench v0.3 results", "",
       f"Seed {M['seed']}. {M['base_sessions']} baseline sessions and {M['test_sessions']} test sessions of {int(M['session_seconds'] / 60)} minutes; "
       f"{M['accounts']} firm accounts, {M['legit_accounts']} of them legitimate. All numbers below are on the test sessions.",
       f"Test set: {M['firm_orders_test']:,} firm orders, {M['candidates_test']:,} fill-then-cancel candidates, {M['episodes_test']:,} seeded episodes, "

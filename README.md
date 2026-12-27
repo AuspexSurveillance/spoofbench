@@ -101,8 +101,10 @@ python report_v05.py
     python run_benchmark.py --dump data # also writes every session as CSV (orders, fills) and JSON (labels)
     python tools/make_figures.py        # docs/fig_sweep.pdf and .png
 
-The simulator, templates and detectors use only the Python standard library (3.9+). The ranking
-experiment needs numpy and scikit-learn. A fixed seed (20261123) reproduces every number exactly.
+The simulator, templates and rule-based procedures use only the Python standard library (3.9+). The
+ranking experiment and the learned detector also need numpy and scikit-learn; the recorded-data replay
+and `tools/calibrate_on_csv.py` need numpy. A fixed seed (20261123) reproduces every number on the
+simulated market exactly.
 
 ## Score your own detector
 
@@ -131,7 +133,7 @@ To run the procedures on your own order and fill files, see `docs/RUN_ON_YOUR_OW
     python tests/test_csv.py            # the files flag the same orders as the session they were written from
 
 To choose the multiples for your own accounts, from your order files and recorded market data
-(section 5 of the same guide; `python tests/test_calibrate_csv.py` checks it):
+(section 5 of the same guide; needs numpy; `python tests/test_calibrate_csv.py` checks it):
 
     python tools/make_sample_market.py --out sample_calib        # a made-up market and firm to try it on
     python tools/calibrate_on_csv.py --manifest sample_calib/sessions.csv --classes sample_calib/classes.csv --out sample_calib/calib
@@ -220,8 +222,8 @@ feedback checks described in the public Industry Member specification, reconcili
 own records, and reconciliation against exchange acknowledgements.
 
     cd catrecon
-    python catrecon.py                  # coverage of each error kind by each control; writes results/results.json
-    python extras.py                    # error rate shown, sampled review, clock offsets; writes results/extras.json
+    python catrecon.py                  # coverage of each error kind by each control; writes catrecon/results/results.json
+    python extras.py                    # error rate shown, sampled review, clock offsets; writes catrecon/results/extras.json
     python make_figs.py                 # figures (needs matplotlib)
 
 Paper: Allen Yilun Li, "What CAT Feedback Cannot See: A Seeded Test of Three Controls for Consolidated
@@ -253,7 +255,8 @@ results files hold aggregate statistics only.
 - The legitimate accounts and two of the templates use the same lot sizes on every market, so
   comparisons of depth multiples across contracts reflect that design (see `FINDINGS_REAL.md`).
 - Template parameters that the source documents do not state are assumptions, listed in `SOURCES`.
-- Two contracts, ten trading days. The cross-instrument pattern is tested on the simulated market only.
+- Two contracts, thirty trading days: ten in November 2026, and twenty in October 2026 for the clean test
+  and the threshold-drift check. The cross-instrument pattern is tested on the simulated market only.
 - A flagged instance is a pattern that warrants review. It is not a finding of intent.
 
 ## If you use it
@@ -268,5 +271,6 @@ See `CITATION.cff`.
 
 ## Licence and patent notice
 
-Apache License 2.0; see `LICENSE` and `NOTICE`. Patent pending (U.S. Provisional Application
-No. 64/205,097). Section 3 of the licence grants users of this code a patent licence.
+Apache License 2.0; see `LICENSE` and `NOTICE`. Patent pending (U.S. Provisional Applications
+No. 64/205,097, filed November 23, 2026, and No. 64/235,082, filed December 26, 2026). Section 3 of the
+licence grants users of this code a patent licence.

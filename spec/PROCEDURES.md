@@ -30,7 +30,7 @@ Order record, one per order:
 - `px`: limit price in ticks; empty for a market order.
 - `qty`, `filled`: order quantity and quantity executed.
 - `t_in`, `t_out`: entry time and the time the order left the book.
-- `status`: F filled, C cancelled, R replaced, L still live at the end of the session.
+- `status`: F filled, C cancelled, R replaced, X still live at the end of the session.
 - `aggr`: true if the order executed on entry.
 - `dist`: ticks behind the same-side best price at entry. Zero is at the touch; negative improved it.
 - `depth[0..8]`: displayed quantity on the order's side at each of the nine price levels from the touch, at entry, with the account's own orders excluded.
@@ -114,7 +114,7 @@ A single default for k does not work. On the benchmark the default found between
 The method:
 
 1. Take baseline sessions of the firm's own orders and fills for the instrument.
-2. Seed them with labelled episodes that follow documented manipulative sequences, sized as the firm's accounts trade.
+2. Seed them with labelled episodes that follow documented manipulative sequences, sized as the firm's accounts trade. The published tool, `tools/calibrate_on_csv.py`, seeds the benchmark's templates at the benchmark's own sizes and rates; it does not size them to the firm's accounts.
 3. For each value of k on a grid, run the procedures with the variants on, and count false cases: account-sessions of legitimate accounts with at least one flagged instance and no true one.
 4. For each account class, choose the smallest k on the grid whose false cases are within the budget. The reference budget is 2 per 100 account-sessions of that class.
 5. Report recall on the seeded episodes at the chosen values. Keep the report with the date, the grid and the budget.

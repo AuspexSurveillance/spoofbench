@@ -1,18 +1,21 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite the paper below."
 title: "spoofbench: a seeded benchmark for spoofing and layering surveillance"
-version: 0.4.0
-date-released: 2026-11-23
+version: 0.6.0
+date-released: 2026-12-26
 license: Apache-2.0
+repository-code: "https://github.com/AuspexSurveillance/spoofbench"
 authors:
   - family-names: Li
     given-names: Allen Yilun
     affiliation: "Auspex Surveillance, Inc."
+    orcid: "https://orcid.org/0009-0002-9581-7859"
 preferred-citation:
   type: article
   title: "Calibrating Spoofing and Layering Surveillance Without Labelled Cases: A Seeded Benchmark on Simulated and Recorded Futures Order Books"
   authors:
     - family-names: Li
       given-names: Allen Yilun
+      orcid: "https://orcid.org/0009-0002-9581-7859"
   year: 2026
   url: "https://papers.ssrn.com/abstract=7747058"

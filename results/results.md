@@ -1,4 +1,4 @@
-# spoofbench v0.1 results
+# spoofbench v0.3 results
 
 Seed 20261123. 30 baseline sessions and 30 test sessions of 30 minutes; 26 firm accounts, 18 of them legitimate. All numbers below are on the test sessions.
 Test set: 687,922 firm orders, 120,701 fill-then-cancel candidates, 4,158 seeded episodes, of which 2,266 got a fill on the genuine order and 1,840 did not. Recall is measured on episodes with a fill; attempts without a fill are invisible to any fill-triggered procedure.

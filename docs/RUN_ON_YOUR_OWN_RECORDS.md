@@ -1,7 +1,8 @@
 # Run the procedures on your own records
 
 Draft. This is the path for a firm that wants to try the procedures on its own orders and fills.
-Nothing is sent anywhere: it runs on your machine, with Python 3.9 or later and no other package.
+Nothing is sent anywhere: it runs on your machine, with Python 3.9 or later. Sections 1 to 4
+need no other package; section 5 needs numpy, to read the market-data window files.
 
 ## 1. Write two files
 
@@ -11,7 +12,7 @@ Orders, one row per order, CSV (optionally gzipped), with these columns:
 
 - `side`: 1 buy, -1 sell. `px`: limit price in ticks, empty for a market order.
 - `t_in`, `t_out`: seconds from the start of the session, to the microsecond.
-- `status`: F filled, C cancelled, R replaced, L still live at the end.
+- `status`: F filled, C cancelled, R replaced, X still live at the end.
 - `aggr`: 1 if the order executed on entry.
 - `dist`: ticks behind the same-side best price at entry (0 at the touch, negative if it improved it).
 - `depth_0` to `depth_8`: displayed quantity on the order's side at each of nine price levels from
@@ -67,14 +68,15 @@ column if you want the sessions split by day. Then:
     python tools/run_on_csv.py --orders orders.csv.gz --fills fills.csv.gz --classes classes.csv \
         --thresholds calib/thresholds.json
 
-What it does, session by session: it reads your orders exactly as written; it replays the recorded
-book and seeds it with the benchmark's manipulating accounts, whose orders are hypothetical, queue
-behind the displayed quantity and change nothing in the recorded book; and it puts the two
-together. On the first half of the sessions it runs the procedures at every multiple of a grid and
-takes, for each account class, the smallest multiple at which cases on your own accounts stay within
-the budget (two per 100 account-sessions unless `--budget` says otherwise). On the second half it
-applies the chosen multiples and reports the cases they raise and the share of seeded episodes they
-find. It writes `thresholds.json`, `calibration_report.md` and `calibration_report.json`.
+It needs numpy. What it does, session by session: it reads your orders exactly as written; it
+replays the recorded book and seeds it with the benchmark's manipulating accounts, at the
+benchmark's own order sizes and rates; their orders are hypothetical, queue behind the displayed
+quantity and change nothing in the recorded book; and it puts the two together. On the first half of
+the sessions it runs the procedures at every multiple of a grid and takes, for each account class,
+the smallest multiple at which cases on your own accounts stay within the budget (two per 100
+account-sessions unless `--budget` says otherwise). On the second half it applies the chosen
+multiples and reports the cases they raise and the share of seeded episodes they find. It writes
+`thresholds.json`, `calibration_report.md` and `calibration_report.json`.
 
 To try it without market data, write a made-up market and a made-up firm first:
 
@@ -121,7 +123,8 @@ firm's records have been run through it.
   0.002. On the hold-out days that class then had 20 cases in 150 account-sessions, 14 of them on the
   account set aside, where it had none before.
 
-The reports of these runs are in `results_real/firm_files/`. One instrument, ten days, one seed.
+The results of these runs are in `results_real/firm_files/` (JSON for all eight, a readable report for
+two). One instrument, ten days, one seed.
 
 ## What this does and does not do
 

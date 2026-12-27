@@ -17,7 +17,7 @@ sys.path.insert(0, ROOT)
 from spoofbench.bench import make_session
 from spoofbench.detect import Index, Params, detect, evaluate, score
 
-LIBRARY = "0.4"
+LIBRARY = "0.6"
 SCHEMA = os.path.join(ROOT, "spec", "alert.schema.json")
 NAMES = {"5.1": "spoofing", "5.2": "layering", "5.2P": "persistent layering", "5.8": "cross-product"}
 BASIS = {"5.1": ["Commodity Exchange Act 4c(a)(5)(C)", "CME Rule 575.A"],
