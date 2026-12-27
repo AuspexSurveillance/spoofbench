@@ -1,5 +1,7 @@
 # spoofbench
 
+[![DOI](https://zenodo.org/badge/github/1469433425.svg)](https://doi.org/10.5281/zenodo.25672603)
+
 A seeded benchmark for spoofing and layering surveillance. It plants order sequences taken from
 public enforcement documents into a simulated market and into replayed exchange order-by-order
 data, runs rule-based detection procedures against them, and measures recall and false alerts.
@@ -9,6 +11,9 @@ account class and per instrument on seeded sessions, under a budget on false cas
 Paper: Allen Yilun Li, "Calibrating Spoofing and Layering Surveillance Without Labelled Cases:
 A Seeded Benchmark on Simulated and Recorded Futures Order Books" (2026).
 SSRN: https://papers.ssrn.com/abstract=7747058
+
+Archived releases: https://doi.org/10.5281/zenodo.25672603 (always the latest). Version 0.6.0 is
+https://doi.org/10.5281/zenodo.25672604.
 
 Maintained by Auspex Surveillance, Inc.: https://auspexsurveillance.com
 
