@@ -21,7 +21,10 @@ SOURCES_EQ = {
     "trillium": {
         "document": "FINRA news release, 'FINRA Sanctions Trillium Brokerage Services, LLC, Director of Trading, "
                     "Chief Compliance Officer, and Nine Traders $2.26 Million for Illicit Equities Trading Strategy' (Sept. 13, 2010)",
-        "url": "https://www.finra.org/media-center/news-releases/2010/finra-sanctions-trillium-brokerage-services-llc-director-trading-chief",
+        # The url is FINRA's monthly report "Disciplinary and Other FINRA Actions", reported for November 2010,
+        # which reprints the release on pages 43 to 44. The release's own page did not load in December 2026:
+        # https://www.finra.org/media-center/news-releases/2010/finra-sanctions-trillium-brokerage-services-llc-director-trading-chief
+        "url": "https://www.finra.org/sites/default/files/DisciplinaryAction/p122448.pdf",
         "stated": ["entered numerous layered, non-bona fide market moving orders to generate selling or buying interest in specific stocks",
                    "often in substantial size relative to a stock's overall legitimate pending order volume",
                    "induced other market participants to enter orders to execute against limit orders previously entered by the Trillium traders",
