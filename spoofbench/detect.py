@@ -91,14 +91,16 @@ class Index:
 
     def _put_back(self):
         """For each replaced order, the quantity that came back for it: order id -> lots. Orders replaced within
-        AMEND_GAP seconds of one another are taken together, and each lot re-entered counts for one of them only
-        (nearest the market first), so one order put back does not stand in for every order moved away."""
+        AMEND_GAP seconds of one another are taken together, nearest the market first, and so are the orders
+        re-entered. Each lot re-entered counts for one replaced order only, in the whole session: one order put
+        back does not stand in for every order moved away."""
         back = {}
         for key, lst in self.by.items():
             gone = sorted((o for o in lst if o.status == "R" and o.px is not None), key=lambda o: o.t_out)
             if not gone:
                 continue
             tin, side = self.tin[key], key[2]
+            left = {}                                    # re-entered order id -> lots not yet counted for anyone
             g = 0
             while g < len(gone):
                 h = g
@@ -111,7 +113,7 @@ class Index:
                 pool = [r for r in lst[bisect_left(tin, gone[g].t_out):bisect_right(tin, gone[h].t_out + AMEND_GAP)]
                         if r.px is not None and r.oid not in ids]
                 for r in sorted(pool, key=lambda r: -side * r.px):
-                    q = r.qty
+                    q = left.get(r.oid, r.qty)
                     for o in group:
                         if q <= 0:
                             break
@@ -120,6 +122,7 @@ class Index:
                             if take > 0:
                                 back[o.oid] += take
                                 q -= take
+                    left[r.oid] = q
                 g = h + 1
         return back
 
@@ -130,8 +133,15 @@ class Index:
         if self.pair == "both":
             first, last = self._paired(False), self._paired(True)
             have = {(c["acct"], c["inst"], c["t"], tuple(o.oid for o in c["orders"])) for c in first}
-            return first + [c for c in last if (c["acct"], c["inst"], c["t"], tuple(o.oid for o in c["orders"])) not in have]
-        return self._paired(self.pair == "last")
+            extra = [c for c in last if (c["acct"], c["inst"], c["t"], tuple(o.oid for o in c["orders"])) not in have]
+            for c in extra:
+                c["first"] = False                   # found by the second pairing only
+            return first + extra
+        out = self._paired(self.pair == "last")
+        if self.pair == "last":
+            for c in out:
+                c["first"] = False
+        return out
 
     def _paired(self, latest):
         out, used = [], set()
@@ -216,7 +226,9 @@ def evaluate(c, ix, P, kmap=None):
     sym = first.own_opp >= P.sym * (first.own_same + Q)
     if ix.amended:
         far = max(o.px for o in keep) if first.side < 0 else min(o.px for o in keep)
-        again = ix.entered_after(c["acct"], c["inst"], first.side, tc, tc + P.requote, P.d, far) >= 0.5 * Q
+        # replaced orders are put back as each one is replaced, so the window opens at the first replace
+        t_from = min([o.t_out for o in keep if o.status == "R"] or [tc])
+        again = ix.entered_after(c["acct"], c["inst"], first.side, t_from, tc + P.requote, P.d, far) >= 0.5 * Q
     else:
         again = ix.entered_after(c["acct"], c["inst"], first.side, tc, tc + P.requote) >= 0.5 * Q
     if P.exclusions and (sym or again):
@@ -240,6 +252,7 @@ def instances(ix, P, kmap=None):
         if i:
             if ix.pair != "first":
                 i["gen"] = c["gen"].oid              # the executed order the instance is paired with
+                i["first"] = c.get("first", True)    # whether the published pairing gives this candidate
             inst.append(i)
     if ix.pair != "both":
         return inst
@@ -253,18 +266,21 @@ def instances(ix, P, kmap=None):
 
 def repetitions(ix, inst):
     """Per account, what counts toward the repetition requirement. In the published pairing, the instances.
-    In the wider pairings, the distinct executed orders they are paired with: an order that fills in three
-    pieces, with layers pulled after each piece, is one event and not three."""
+    In the wider pairings, the larger of two counts: the instances the published pairing gives, and the
+    distinct executed orders the instances are paired with. So nothing the published pairing counts is lost
+    (one resting order worked through three separate cycles is three), and an order that fills in three
+    pieces with layers pulled after each piece does not become three events through the second pairing alone."""
     n = defaultdict(int)
     if ix.pair == "first":
         for i in inst:
             n[i["acct"]] += 1
         return n
-    gens = defaultdict(set)
+    gens, firsts = defaultdict(set), defaultdict(int)
     for i in inst:
         gens[i["acct"]].add(i["gen"])
+        firsts[i["acct"]] += bool(i["first"])
     for a, g in gens.items():
-        n[a] = len(g)
+        n[a] = max(len(g), firsts[a])
     return n
 
 
