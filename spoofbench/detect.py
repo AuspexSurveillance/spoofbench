@@ -50,8 +50,11 @@ class Params:
 class Index:
     """Per-session lookup tables built once and reused by every configuration."""
 
-    def __init__(self, s):
+    def __init__(self, s, correlates=None):
         self.s = s
+        # Related instruments for the cross-product procedure (5.8): {instrument: (related, ...)}. A log of a
+        # firm's own records names its own (s.correlates); the simulator's pair is the default.
+        self.correlates = correlates if correlates is not None else (getattr(s, "correlates", None) or CORRELATES)
         self.by = defaultdict(list)                  # (acct, inst, side) -> orders by entry time
         for o in s.orders:
             self.by[(o.acct, o.inst, o.side)].append(o)
@@ -75,7 +78,7 @@ class Index:
         for acct, fl in self.fills.items():
             for t, og, q in fl:
                 g = og.side
-                for inst in (og.inst,) + CORRELATES.get(og.inst, ()):
+                for inst in (og.inst,) + tuple(self.correlates.get(og.inst, ())):
                     key = (acct, inst, -g)
                     lst = self.by.get(key)
                     if not lst:

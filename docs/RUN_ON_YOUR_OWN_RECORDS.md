@@ -25,6 +25,20 @@ Fills, one row per fill: `t, oid, qty, px, aggressor`.
 The last three groups of order columns come from your market-data feed at the time of each entry.
 `data/sample` holds one session in this format. Full definitions are in `spec/PROCEDURES.md`, section 2.
 
+The reader also accepts the codings most order logs already use, and stops on anything else:
+
+- `side` as `B`/`S`, `BUY`/`SELL`, or FIX tag 54 codes (1 buy; 2, 5 and 6 sell).
+- `status` as words (`cancelled`, `replaced`, `filled`, `open`, `expired`) or as FIX tag 39 codes. If any
+  value in the column is a digit the whole column is read as FIX codes, where 4 is cancelled, 5 replaced,
+  2 filled, and C means expired.
+- `oid` as any text. Alerts give the ids back as you wrote them.
+
+A value that cannot be read ends the run with the file, the row and the column named. A file in another
+coding is never scanned as if it held nothing.
+
+The cross-product procedure (5.8) pairs the sample's `FUT` and `CASH`. For your own instruments, name the
+pairs: `--pairs ESH7:SPY,ZNH7:ZTH7`.
+
 ## 2. Say which class each account is
 
 A CSV with the columns `acct,class`, where class is `mm` (market maker), `exec` (execution),

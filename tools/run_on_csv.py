@@ -12,6 +12,12 @@ the reference procedures on them and get alert records that follow spec/alert.sc
             which is what the seeded calibration chose on the simulated market)
 --k         size multiple for accounts with no class (default 0.1)
 --thresholds  the thresholds.json written by tools/calibrate_on_csv.py; its multiples replace --k-class
+--pairs     related instruments for the cross-product procedure (5.8), for example ESH7:SPY,ZNH7:ZTH7.
+            Without it only the sample's FUT and CASH are paired.
+
+Sides may be 1/-1, B/S, BUY/SELL or FIX tag 54 codes; statuses the format's letters (C, R, F, X), their
+words, or FIX tag 39 codes; order ids any text. A value that cannot be read stops the run with the file,
+row and column named: a file in another coding must not be scanned as if nothing were in it.
 
 This tool applies multiples you give it. It does not choose them. tools/calibrate_on_csv.py chooses
 them for your own accounts by the seeded method, from your files and recorded market data.
@@ -26,6 +32,10 @@ from spoofbench.detect import Index, Params
 from tools.emit_alerts import emit, validate, CLASS_K, SCHEMA
 
 
+class InputError(ValueError):
+    """A file cannot be read as written. The message names the file, the row and the column."""
+
+
 class Rec:
     """One order as the detectors read it."""
     __slots__ = ("oid", "acct", "inst", "side", "px", "qty", "filled", "t_in", "t_out", "status", "aggr",
@@ -35,39 +45,117 @@ class Rec:
 class Log:
     """One session of a firm's orders and fills."""
 
-    def __init__(self, sid, orders, fills, accounts):
+    def __init__(self, sid, orders, fills, accounts, correlates=None, ext=None):
         self.sid, self.orders, self.fills, self.accounts = sid, orders, fills, accounts
         self.by_oid = {o.oid: o for o in orders}
         self.T = max([o.t_out for o in orders] + [0.0])
         self.episodes = []
+        if correlates:
+            self.correlates = correlates             # related instruments for the cross-product procedure
+        self.ext = ext or {}                         # internal order number -> the id as written in the file
+
+    def order_id(self, oid):
+        return self.ext.get(int(oid), str(oid))
+
+
+# Side: +1 buy and -1 sell is the format's own coding. FIX tag 54 (1 buy; 2, 5 and 6 sell) and words are read too.
+SIDES = {"1": 1, "+1": 1, "-1": -1, "2": -1, "5": -1, "6": -1, "b": 1, "s": -1, "buy": 1, "sell": -1}
+# Status letters of the format: C cancelled, R replaced, F filled, X ended otherwise (still live at the end of
+# the session, expired, rejected).
+STATUS_WORDS = {"c": "C", "cancelled": "C", "canceled": "C", "r": "R", "replaced": "R", "f": "F", "filled": "F",
+                "x": "X", "l": "X", "live": "X", "open": "X", "working": "X", "new": "X", "partially filled": "X",
+                "expired": "X", "rejected": "X"}
+# FIX tag 39, used for the whole column when any value is a digit: there the letter C means expired.
+STATUS_FIX = {"0": "X", "1": "X", "A": "X", "E": "X", "6": "X", "2": "F", "4": "C", "5": "R",
+              "3": "X", "C": "X", "8": "X", "9": "X"}
+ORDER_COLUMNS = ("oid", "acct", "inst", "side", "px", "qty", "filled", "t_in", "t_out", "status", "aggr", "dist",
+                 "own_same", "own_opp") + tuple(f"depth_{i}" for i in range(9))
+_NUM = {}                                            # order id as written -> internal number, per orders file
 
 
 def _open(path):
-    return gzip.open(path, "rt", newline="") if path.endswith(".gz") else open(path, newline="")
+    # utf-8-sig: a byte-order mark written by a spreadsheet must not become part of the first column name
+    return (gzip.open(path, "rt", newline="", encoding="utf-8-sig") if path.endswith(".gz")
+            else open(path, newline="", encoding="utf-8-sig"))
 
 
-def read_orders(path):
-    out = []
+def _rows(path, columns):
+    name = os.path.basename(path)
     with _open(path) as f:
-        for r in csv.DictReader(f):
-            o = Rec()
-            o.oid, o.acct, o.inst, o.side = int(r["oid"]), r["acct"], r["inst"], int(r["side"])
-            o.px = int(r["px"]) if r["px"] != "" else None
-            o.qty, o.filled = int(r["qty"]), int(r["filled"])
-            o.t_in, o.t_out, o.status = float(r["t_in"]), float(r["t_out"]), r["status"]
-            o.aggr, o.dist = bool(int(r["aggr"])), int(r["dist"])
-            o.own_same, o.own_opp = int(r["own_same"]), int(r["own_opp"])
-            o.depth = [int(r[f"depth_{i}"]) for i in range(9)]
-            o.ep = o.role = None                     # labels, if the file has them, are not read
-            out.append(o)
+        rd = csv.DictReader(f)
+        have = [c.strip() for c in (rd.fieldnames or [])]
+        missing = [c for c in columns if c not in have]
+        if missing:
+            raise InputError(f"{name}: column(s) missing: {', '.join(missing)}")
+        rd.fieldnames = have
+        for n, r in enumerate(rd, start=2):
+            yield f"{name} row {n}", r
+
+
+def _num(v, where, kind=int):
+    try:
+        return kind(v)
+    except (TypeError, ValueError):
+        raise InputError(f"{where}: '{v}' is not a number") from None
+
+
+def read_orders(path, ids=None):
+    """Orders in the published format. Sides and statuses may also be FIX codes or words, and order ids
+    may be any text; anything else that cannot be read stops with the file, row and column named.
+    ids, if a dict is passed, receives the map from written order id to internal number, for read_fills."""
+    rows = list(_rows(path, ORDER_COLUMNS))
+    fix = any(r["status"].strip().isdigit() for _, r in rows)
+    num = ids if ids is not None else {}
+    out = []
+    for where, r in rows:
+        o = Rec()
+        key = r["oid"].strip()
+        if key in num:
+            raise InputError(f"{where}: order id '{key}' appears more than once")
+        try:
+            o.oid = int(key)
+        except ValueError:
+            o.oid = -(len(num) + 1)                  # a text id: numbered inside, written back as given
+        num[key] = o.oid
+        o.acct, o.inst = r["acct"].strip(), r["inst"].strip()
+        o.side = SIDES.get(r["side"].strip().lower())
+        if o.side is None:
+            raise InputError(f"{where}: side '{r['side']}' is not one of 1, -1, B, S, BUY, SELL (or FIX 1, 2, 5, 6)")
+        st = r["status"].strip()
+        o.status = STATUS_FIX.get(st.upper()) if fix else STATUS_WORDS.get(st.lower())
+        if o.status is None:
+            raise InputError(f"{where}: status '{st}' is not known; use C, R, F, X, their words, or FIX OrdStatus codes")
+        o.px = _num(r["px"], f"{where} px") if r["px"].strip() != "" else None
+        o.qty, o.filled = _num(r["qty"], f"{where} qty"), _num(r["filled"], f"{where} filled")
+        o.t_in, o.t_out = _num(r["t_in"], f"{where} t_in", float), _num(r["t_out"], f"{where} t_out", float)
+        if o.qty <= 0 or not 0 <= o.filled <= o.qty or o.t_out < o.t_in:
+            raise InputError(f"{where}: quantity, filled quantity or times are inconsistent "
+                             f"(qty {o.qty}, filled {o.filled}, t_in {o.t_in}, t_out {o.t_out})")
+        o.aggr, o.dist = bool(_num(r["aggr"], f"{where} aggr")), _num(r["dist"], f"{where} dist")
+        o.own_same, o.own_opp = _num(r["own_same"], f"{where} own_same"), _num(r["own_opp"], f"{where} own_opp")
+        o.depth = [_num(r[f"depth_{i}"], f"{where} depth_{i}") for i in range(9)]
+        o.ep = o.role = None                     # labels, if the file has them, are not read
+        out.append(o)
     out.sort(key=lambda o: (o.t_in, o.oid))
     return out
 
 
-def read_fills(path):
-    with _open(path) as f:
-        return [(float(r["t"]), int(r["oid"]), int(r["qty"]), int(r["px"]), bool(int(r["aggressor"])))
-                for r in csv.DictReader(f)]
+def read_fills(path, ids=None):
+    """Fills, in time order. With ids (from read_orders) a fill for an order that is not in the orders file
+    is an error; without it, order ids must be whole numbers as in the published sample."""
+    out = []
+    for where, r in _rows(path, ("t", "oid", "qty", "px", "aggressor")):
+        key = r["oid"].strip()
+        if ids is not None:
+            if key not in ids:
+                raise InputError(f"{where}: fill for order id '{key}', which is not in the orders file")
+            oid = ids[key]
+        else:
+            oid = _num(key, f"{where} oid")
+        out.append((_num(r["t"], f"{where} t", float), oid, _num(r["qty"], f"{where} qty"), _num(r["px"], f"{where} px"),
+                    bool(_num(r["aggressor"], f"{where} aggressor"))))
+    out.sort(key=lambda f: f[0])                     # stable: fills at one instant keep the file's order
+    return out
 
 
 def read_classes(path):
@@ -79,11 +167,24 @@ def read_classes(path):
         return {r["acct"]: r["class"] for r in csv.DictReader(f)}
 
 
-def load(orders, fills, classes=None, sid="1"):
-    o = read_orders(orders)
+def parse_pairs(text):
+    """'ESH7:SPY,ZNH7:ZTH7' as {instrument: (related, ...)}, both ways."""
+    out = defaultdict(tuple)
+    for pair in (text or "").split(","):
+        if pair.strip():
+            a, b = [x.strip() for x in pair.split(":")]
+            out[a] += (b,)
+            out[b] += (a,)
+    return dict(out)
+
+
+def load(orders, fills, classes=None, sid="1", pairs=None):
+    ids = {}
+    o = read_orders(orders, ids)
     kinds = read_classes(classes)
     accounts = {a: dict(kind=kinds.get(a, "unclassified")) for a in sorted({x.acct for x in o})}
-    return Log(sid, o, read_fills(fills), accounts)
+    ext = {n: k for k, n in ids.items() if n < 0}
+    return Log(sid, o, read_fills(fills, ids), accounts, correlates=pairs, ext=ext)
 
 
 def params_for(log, k_class, k_default):
@@ -99,14 +200,28 @@ def main():
     ap.add_argument("--k-class", default=",".join(f"{k}={v}" for k, v in sorted(CLASS_K.items())))
     ap.add_argument("--k", type=float, default=0.1)
     ap.add_argument("--thresholds", default=None)
+    ap.add_argument("--pairs", default=None, help="related instruments for the cross-product procedure, "
+                    "for example ESH7:SPY,ZNH7:ZTH7 (default: the sample's FUT and CASH)")
     ap.add_argument("--out", default="alerts.jsonl")
     a = ap.parse_args()
     k_class = {kv.split("=")[0]: float(kv.split("=")[1]) for kv in a.k_class.split(",") if kv}
     if a.thresholds:
         k_class = {k: float(v) for k, v in json.load(open(a.thresholds))["k_by_class"].items()}
-    log = load(a.orders, a.fills, a.classes)
+    try:
+        log = load(a.orders, a.fills, a.classes, pairs=parse_pairs(a.pairs))
+    except InputError as e:
+        print(f"error: {e}", file=sys.stderr)
+        return 2
+    insts = {o.inst for o in log.orders}
+    if not a.pairs and not ({"FUT", "CASH"} <= insts) and len(insts) > 1:
+        print("note: no --pairs given, so the cross-product procedure (5.8) examines no pair of these instruments",
+              file=sys.stderr)
     P = params_for(log, k_class, a.k)
     alerts = emit([Index(log)], P, budget=None)
+    if log.ext:                                      # text order ids: written back as the firm wrote them
+        for x in alerts:
+            for e in x.get("events", []):
+                e["order_id"] = log.order_id(e["order_id"])
     schema = json.load(open(SCHEMA))
     bad = [e for x in alerts for e in validate(x, schema)]
     with open(a.out, "w") as f:
