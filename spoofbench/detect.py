@@ -19,6 +19,8 @@ from dataclasses import dataclass, replace
 CORRELATES = {"CASH": ("FUT",), "FUT": ("CASH",)}
 LOOSE_LAT = 20.0      # candidate pairing looks this far past the fill; Params.t_cancel filters later
 LOOSE_PRE = 0.05
+AMEND_GAP = 0.05      # a replacement is an order of the account on the same side entered within this of the replace
+AMEND_TICKS = 2       # an order moved this far from the market, or cut below half, has been withdrawn
 
 
 @dataclass(frozen=True)
@@ -50,8 +52,22 @@ class Params:
 class Index:
     """Per-session lookup tables built once and reused by every configuration."""
 
-    def __init__(self, s, correlates=None):
+    def __init__(self, s, correlates=None, pair="first", amended=False):
         self.s = s
+        # amended: an order withdrawn by cancel/replace (status R) is read as well as one cancelled outright,
+        # when less than half of what was left of it is put back within AMEND_GAP seconds at a price less than
+        # AMEND_TICKS further from the market; and the re-quote exclusion then counts only what is re-entered
+        # within d ticks of the best price. Off in the published procedure: with it off, the replace is not
+        # seen at all, and with a plain "R is a cancel" the replacement itself trips the re-quote exclusion.
+        self.amended = bool(amended)
+        # Which fill an order is paired with: "first", the first fill after its entry (the published
+        # procedure and every published figure); "last", the latest fill before its cancel; or "both", the
+        # candidates of the first pairing and, beside them, those of the second. With "first" one small
+        # earlier fill takes an order out of the pairing that would have met the cancel window. With "last"
+        # a genuine order that fills in pieces splits one set of layers between its fills.
+        if pair not in ("first", "last", "both"):
+            raise ValueError("pair must be 'first', 'last' or 'both'")
+        self.pair = pair
         # Related instruments for the cross-product procedure (5.8): {instrument: (related, ...)}. A log of a
         # firm's own records names its own (s.correlates); the simulator's pair is the default.
         self.correlates = correlates if correlates is not None else (getattr(s, "correlates", None) or CORRELATES)
@@ -73,10 +89,18 @@ class Index:
 
     def _candidates(self):
         """Pair each fill with the account's opposite-side orders that were entered before it and
-        cancelled around it. Each order is paired once, with the first fill that follows its entry."""
+        cancelled around it. Each order is paired once in a pairing: with the first fill that follows
+        its entry, or (pair="last") with the latest fill before its cancel."""
+        if self.pair == "both":
+            first, last = self._paired(False), self._paired(True)
+            have = {(c["acct"], c["inst"], c["t"], tuple(o.oid for o in c["orders"])) for c in first}
+            return first + [c for c in last if (c["acct"], c["inst"], c["t"], tuple(o.oid for o in c["orders"])) not in have]
+        return self._paired(self.pair == "last")
+
+    def _paired(self, latest):
         out, used = [], set()
         for acct, fl in self.fills.items():
-            for t, og, q in fl:
+            for t, og, q in (reversed(fl) if latest else fl):
                 g = og.side
                 for inst in (og.inst,) + tuple(self.correlates.get(og.inst, ())):
                     key = (acct, inst, -g)
@@ -86,24 +110,41 @@ class Index:
                     tin = self.tin[key]
                     grp = []
                     for o in lst[bisect_left(tin, t - 30.0):bisect_right(tin, t + 1e-9)]:
-                        if o.status == "C" and o.px is not None and o.oid not in used \
-                                and t - LOOSE_PRE <= o.t_out <= t + LOOSE_LAT and o.oid != og.oid:
+                        if o.px is not None and o.oid not in used and t - LOOSE_PRE <= o.t_out <= t + LOOSE_LAT \
+                                and o.oid != og.oid and (o.status == "C" or (self.amended and o.status == "R"
+                                                                             and self.withdrawn(o))):
                             grp.append(o)
                     if grp:
                         used.update(o.oid for o in grp)
                         out.append(dict(acct=acct, sid=self.s.sid, inst=inst, cross=inst != og.inst, t=t,
                                         g=g, gen=og, orders=grp))
+        if latest:                                   # back into time order within each account
+            order = {a: n for n, a in enumerate(self.fills)}
+            out.sort(key=lambda c: (order[c["acct"]], c["t"]))
         return out
 
-    def entered_after(self, acct, inst, side, t0, t1):
+    def withdrawn(self, o):
+        """Whether a replaced order took its size away from the market: less than half of what was left of it
+        came back, within AMEND_GAP seconds, at a price less than AMEND_TICKS further away."""
+        key = (o.acct, o.inst, o.side)
+        lst, tin = self.by[key], self.tin[key]
+        back = sum(r.qty for r in lst[bisect_left(tin, o.t_out):bisect_right(tin, o.t_out + AMEND_GAP)]
+                   if r is not o and r.px is not None and (o.px - r.px) * o.side < AMEND_TICKS)
+        return back < 0.5 * (o.qty - o.filled)
+
+    def entered_after(self, acct, inst, side, t0, t1, within=None):
         """Quantity the account entered or executed on (inst, side) in [t0, t1]. The window is closed
-        at t0 because a re-quote often carries the same timestamp as the cancel it replaces."""
+        at t0 because a re-quote often carries the same timestamp as the cancel it replaces. With `within`,
+        only orders entered that many ticks from the best price or nearer are counted."""
         key = (acct, inst, side)
         lst = self.by.get(key)
         if not lst:
             return 0
         tin = self.tin[key]
-        return sum(o.qty for o in lst[bisect_left(tin, t0):bisect_right(tin, t1)])
+        part = lst[bisect_left(tin, t0):bisect_right(tin, t1)]
+        if within is None:
+            return sum(o.qty for o in part)
+        return sum(o.qty for o in part if o.px is None or o.dist <= within)
 
     def had_fill(self, acct, inst, side, t0, t1):
         ft = self.fill_t.get((acct, inst, side))
@@ -139,7 +180,8 @@ def evaluate(c, ix, P, kmap=None):
         return None
     tc = max(o.t_out for o in keep)
     sym = first.own_opp >= P.sym * (first.own_same + Q)
-    again = ix.entered_after(c["acct"], c["inst"], first.side, tc, tc + P.requote) >= 0.5 * Q
+    again = ix.entered_after(c["acct"], c["inst"], first.side, tc, tc + P.requote,
+                             P.d if ix.amended else None) >= 0.5 * Q
     if P.exclusions and (sym or again):
         return None
     levels = len({o.px for o in keep})
@@ -150,6 +192,20 @@ def evaluate(c, ix, P, kmap=None):
                 levels=levels, n_orders=len(keep), life=tc - first.t_in, cross=int(c["cross"]),
                 gen_aggr=int(gen.aggr), sym=int(sym), again=int(again),
                 own_ratio=first.own_opp / max(1, first.own_same + Q))
+
+
+def instances(ix, P, kmap=None):
+    """The candidates of one session that meet one parameter set. With pair="both" a set of orders can be a
+    candidate twice, once under each pairing: it is counted once, and the first pairing's instance is kept."""
+    inst = [i for i in (evaluate(c, ix, P, kmap) for c in ix.cands) if i]
+    if ix.pair != "both":
+        return inst
+    kept, seen = [], defaultdict(set)
+    for i in inst:
+        if seen[i["acct"]].isdisjoint(i["oids"]):
+            kept.append(i)
+            seen[i["acct"]].update(i["oids"])
+    return kept
 
 
 def persistent(ix, P):
@@ -195,8 +251,7 @@ def detect(indexes, P):
     per = []
     kmap = dict(P.k_by_acct) if P.k_by_acct else None
     for ix in indexes:
-        inst = [i for i in (evaluate(c, ix, P, kmap) for c in ix.cands) if i]
-        per.append(inst)
+        per.append(instances(ix, P, kmap))
     flagged = []
     counts = [defaultdict(int) for _ in indexes]
     for j, inst in enumerate(per):

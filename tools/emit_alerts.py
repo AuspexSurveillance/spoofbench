@@ -15,7 +15,7 @@ from dataclasses import asdict, replace
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 sys.path.insert(0, ROOT)
 from spoofbench.bench import make_session
-from spoofbench.detect import Index, Params, detect, evaluate, score
+from spoofbench.detect import Index, Params, detect, evaluate, instances, score
 
 LIBRARY = "0.6"
 SCHEMA = os.path.join(ROOT, "spec", "alert.schema.json")
@@ -146,10 +146,8 @@ def emit(indexes, P, budget=2.0):
     kmap = dict(P.k_by_acct) if P.k_by_acct else None
     per = [defaultdict(int) for _ in indexes]
     for j, ix in enumerate(indexes):
-        for c in ix.cands:
-            inst = evaluate(c, ix, P, kmap)
-            if inst:
-                per[j][inst["acct"]] += 1
+        for inst in instances(ix, P, kmap):
+            per[j][inst["acct"]] += 1
     pos = {ix.s.sid: j for j, ix in enumerate(indexes)}
     out = []
     for n, i in enumerate(detect(indexes, P)):

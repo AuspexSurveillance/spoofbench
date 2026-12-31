@@ -106,16 +106,19 @@ def read_orders(path, ids=None):
     rows = list(_rows(path, ORDER_COLUMNS))
     fix = any(r["status"].strip().isdigit() for _, r in rows)
     num = ids if ids is not None else {}
+    taken = set(num.values())
     out = []
     for where, r in rows:
         o = Rec()
         key = r["oid"].strip()
         if key in num:
             raise InputError(f"{where}: order id '{key}' appears more than once")
-        try:
-            o.oid = int(key)
-        except ValueError:
-            o.oid = -(len(num) + 1)                  # a text id: numbered inside, written back as given
+        if key == "":
+            raise InputError(f"{where}: the order id is blank")
+        # A whole number written plainly keeps its value. Anything else, including "00121" beside "121", is
+        # numbered inside and written back as given.
+        o.oid = int(key) if (key.isdigit() and str(int(key)) == key and int(key) not in taken) else -(len(num) + 1)
+        taken.add(o.oid)
         num[key] = o.oid
         o.acct, o.inst = r["acct"].strip(), r["inst"].strip()
         o.side = SIDES.get(r["side"].strip().lower())
@@ -172,7 +175,10 @@ def parse_pairs(text):
     out = defaultdict(tuple)
     for pair in (text or "").split(","):
         if pair.strip():
-            a, b = [x.strip() for x in pair.split(":")]
+            names = [x.strip() for x in pair.split(":")]
+            if len(names) != 2 or not all(names):
+                raise InputError(f"--pairs: '{pair.strip()}' is not two instruments joined by a colon (for example ESH7:SPY)")
+            a, b = names
             out[a] += (b,)
             out[b] += (a,)
     return dict(out)
@@ -202,6 +208,9 @@ def main():
     ap.add_argument("--thresholds", default=None)
     ap.add_argument("--pairs", default=None, help="related instruments for the cross-product procedure, "
                     "for example ESH7:SPY,ZNH7:ZTH7 (default: the sample's FUT and CASH)")
+    ap.add_argument("--pair", default="first", choices=("first", "last", "both"),
+                    help="which fill an order is paired with (default: first, as published)")
+    ap.add_argument("--amended", action="store_true", help="read orders withdrawn by cancel/replace as well as cancels")
     ap.add_argument("--out", default="alerts.jsonl")
     a = ap.parse_args()
     k_class = {kv.split("=")[0]: float(kv.split("=")[1]) for kv in a.k_class.split(",") if kv}
@@ -209,7 +218,7 @@ def main():
         k_class = {k: float(v) for k, v in json.load(open(a.thresholds))["k_by_class"].items()}
     try:
         log = load(a.orders, a.fills, a.classes, pairs=parse_pairs(a.pairs))
-    except InputError as e:
+    except (InputError, OSError, EOFError) as e:
         print(f"error: {e}", file=sys.stderr)
         return 2
     insts = {o.inst for o in log.orders}
@@ -217,7 +226,7 @@ def main():
         print("note: no --pairs given, so the cross-product procedure (5.8) examines no pair of these instruments",
               file=sys.stderr)
     P = params_for(log, k_class, a.k)
-    alerts = emit([Index(log)], P, budget=None)
+    alerts = emit([Index(log, pair=a.pair, amended=a.amended)], P, budget=None)
     if log.ext:                                      # text order ids: written back as the firm wrote them
         for x in alerts:
             for e in x.get("events", []):

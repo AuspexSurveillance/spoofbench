@@ -85,3 +85,27 @@ try:
 except InputError as e:
     assert "987654321" in str(e)
 print("ok a fill for an order that is not in the orders file is an error")
+o = [dict(r) for r in orows[:50]]
+o[1]["oid"], o[2]["oid"] = "900121", "00900121"
+from tools.run_on_csv import read_fills                                  # noqa: E402
+ids = {}
+got = read_orders(write("o_zero.csv.gz", ocols, o), ids)
+assert len({x.oid for x in got}) == 50 and ids["900121"] != ids["00900121"]
+print("ok order ids that differ only by leading zeros stay two orders")
+from tools.run_on_csv import parse_pairs                                  # noqa: E402
+try:
+    parse_pairs("ESH7-SPY")
+    raise AssertionError("bad pairs: no error")
+except InputError as e:
+    assert "ESH7-SPY" in str(e)
+print("ok a malformed --pairs is an error that says what is expected")
+from spoofbench.detect import Index, Params, detect                       # noqa: E402
+from dataclasses import replace as _replace                               # noqa: E402
+log0 = load(ORDERS, FILLS, CLASSES)
+P0 = _replace(Params(), flip=True, persistent=True, k=0.1)
+key = lambda L: sorted((i["acct"], i["proc"], tuple(i["oids"])) for i in L)
+assert key(detect([Index(log0)], P0)) == key(detect([Index(log0, pair="first", amended=False)], P0))
+wide = [i for i in detect([Index(log0, pair="both", amended=True)], P0) if i["proc"] != "5.2P"]
+ids = [(i["acct"], o) for i in wide for o in i["oids"]]
+assert wide and len(ids) == len(set(ids)), "an order was counted in two instances"
+print("ok the two options are off by default; with both pairings no order is counted twice")

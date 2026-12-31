@@ -127,7 +127,9 @@ def load_session(row, kinds, seed=SEED, seconds=None, inst=None, number=0):
     import numpy as np
     win = np.load(row["window"])
     seeded = seed_window(win, seed + number, seconds)
-    log = combine(row["sid"], read_orders(row["orders"]), read_fills(row["fills"]), kinds, seeded, inst)
+    ids = {}                                         # order ids may be text: read_fills needs the map read_orders builds
+    firm_orders = read_orders(row["orders"], ids)
+    log = combine(row["sid"], firm_orders, read_fills(row["fills"], ids), kinds, seeded, inst)
     log.day = row.get("day") or ""
     log.market_events = int(len(win["t"]))
     return log
@@ -181,7 +183,8 @@ def choose(sw, members, n_sessions, grid, budget=BUDGET, set_aside=False):
     return grid[-1], None, 0
 
 
-def calibrate(rows, kinds, grid=GRID, budget=BUDGET, seed=SEED, seconds=None, inst=None, set_aside=False):
+def calibrate(rows, kinds, grid=GRID, budget=BUDGET, seed=SEED, seconds=None, inst=None, set_aside=False,
+              pair="first", amended=False):
     """rows: manifest rows. kinds: account -> class. Returns (report dict, baseline logs, hold-out logs)."""
     grid = tuple(sorted(grid))
     b_rows, h_rows = split(rows)
@@ -198,7 +201,7 @@ def calibrate(rows, kinds, grid=GRID, budget=BUDGET, seed=SEED, seconds=None, in
     for s in base + hold:                                   # every session carries the whole roster
         for a in firm:
             s.accounts.setdefault(a, dict(kind=kind[a], truth="legit", template=None, source="firm"))
-    bi, hi = [Index(s) for s in base], [Index(s) for s in hold]
+    bi, hi = [Index(s, pair=pair, amended=amended) for s in base], [Index(s, pair=pair, amended=amended) for s in hold]
     sw = sweep(bi, grid)
     sh = sweep(hi, grid) if hi else {}
 
@@ -314,10 +317,14 @@ def main():
     ap.add_argument("--seconds", type=float, default=None, help="session length if not 1800")
     ap.add_argument("--set-aside", action="store_true")
     ap.add_argument("--alerts", default=None)
+    ap.add_argument("--pair", default="first", choices=("first", "last", "both"),
+                    help="which fill an order is paired with (default: first, as published)")
+    ap.add_argument("--amended", action="store_true", help="read orders withdrawn by cancel/replace as well as cancels")
     a = ap.parse_args()
     kinds = read_classes(a.classes)
     grid = tuple(float(x) for x in a.grid.split(",") if x)
-    R, base, hold = calibrate(read_manifest(a.manifest), kinds, grid, a.budget, a.seed, a.seconds, a.inst, a.set_aside)
+    R, base, hold = calibrate(read_manifest(a.manifest), kinds, grid, a.budget, a.seed, a.seconds, a.inst, a.set_aside,
+                              a.pair, a.amended)
     os.makedirs(a.out, exist_ok=True)
     json.dump(dict(instrument=R["meta"]["instrument"], k_by_class=R["k_by_class"], budget_per_100_account_sessions=a.budget,
                    baseline_sessions=R["meta"]["baseline_sessions"], procedures=R["meta"]["procedures"]),
@@ -340,7 +347,7 @@ def main():
             firm_logs.append(Log(s.sid, keep, [f for f in s.fills if f[1] in ids],
                                  {x: v for x, v in s.accounts.items() if v["source"] == "firm"}))
         kc = tuple(sorted((x, R["k_by_class"][v["kind"]]) for x, v in firm_logs[0].accounts.items()))
-        alerts = emit([Index(s) for s in firm_logs], replace(REFERENCE, k_by_acct=kc), budget=None)
+        alerts = emit([Index(s, pair=a.pair, amended=a.amended) for s in firm_logs], replace(REFERENCE, k_by_acct=kc), budget=None)
         with open(a.alerts, "w") as f:
             for x in alerts:
                 f.write(json.dumps(x) + "\n")

@@ -39,6 +39,19 @@ coding is never scanned as if it held nothing.
 The cross-product procedure (5.8) pairs the sample's `FUT` and `CASH`. For your own instruments, name the
 pairs: `--pairs ESH7:SPY,ZNH7:ZTH7`.
 
+An order amended in place is written as two rows: the order up to the amendment, with status R and `t_out`
+the time of the amendment, and a new row with an id of its own for the order as amended.
+
+Two options widen what the procedures read. Both are off unless asked for, because the published figures
+were measured without them. Calibrate and scan with the same setting.
+
+- `--pair both`: an order is paired with the first fill after its entry, as published, and also with the
+  latest fill before its cancel; orders found both ways count once. Without it, one small fill a few seconds
+  before the rest takes the cancelled orders out of the cancel window.
+- `--amended`: an order withdrawn by cancel/replace is read as well as one cancelled outright, when less
+  than half of what was left of it is put back at a price less than two ticks further from the market. The
+  re-quote exclusion then counts only what is re-entered within `d` ticks of the best price.
+
 ## 2. Say which class each account is
 
 A CSV with the columns `acct,class`, where class is `mm` (market maker), `exec` (execution),
