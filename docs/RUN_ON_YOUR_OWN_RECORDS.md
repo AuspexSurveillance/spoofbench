@@ -46,11 +46,14 @@ Two options widen what the procedures read. Both are off unless asked for, becau
 were measured without them. Calibrate and scan with the same setting.
 
 - `--pair both`: an order is paired with the first fill after its entry, as published, and also with the
-  latest fill before its cancel; orders found both ways count once. Without it, one small fill a few seconds
-  before the rest takes the cancelled orders out of the cancel window.
-- `--amended`: an order withdrawn by cancel/replace is read as well as one cancelled outright, when less
-  than half of what was left of it is put back at a price less than two ticks further from the market. The
-  re-quote exclusion then counts only what is re-entered within `d` ticks of the best price.
+  latest fill before its cancel; orders found both ways count once, and an executed order that fills in
+  pieces counts once toward the repetition requirement. Without it, one small fill a few seconds before the
+  rest takes the cancelled orders out of the cancel window.
+- `--amended`: an order withdrawn by cancel/replace is read by procedures 5.1, 5.2 and 5.8 as well as one
+  cancelled outright, when less than half of what was left of it is put back at a price less than two ticks
+  further from the market (a lot put back counts for one replaced order only). The re-quote exclusion then
+  counts only what is re-entered within `d` ticks of the best price or at the prices the orders were pulled
+  from.
 
 ## 2. Say which class each account is
 

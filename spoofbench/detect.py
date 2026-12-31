@@ -57,8 +57,9 @@ class Index:
         # amended: an order withdrawn by cancel/replace (status R) is read as well as one cancelled outright,
         # when less than half of what was left of it is put back within AMEND_GAP seconds at a price less than
         # AMEND_TICKS further from the market; and the re-quote exclusion then counts only what is re-entered
-        # within d ticks of the best price. Off in the published procedure: with it off, the replace is not
-        # seen at all, and with a plain "R is a cancel" the replacement itself trips the re-quote exclusion.
+        # within d ticks of the best price, or at the prices the orders were pulled from. Off in the published
+        # procedure: with it off, procedures 5.1, 5.2 and 5.8 do not see the replace (the persistent-layering
+        # extension does), and with a plain "R is a cancel" the replacement itself trips the re-quote exclusion.
         self.amended = bool(amended)
         # Which fill an order is paired with: "first", the first fill after its entry (the published
         # procedure and every published figure); "last", the latest fill before its cancel; or "both", the
@@ -85,7 +86,42 @@ class Index:
             for t, o, q in fl:
                 tmp[(a, o.inst, o.side)].append((t, q))
         self.fill_t = {k: ([t for t, _ in v], [q for _, q in v]) for k, v in tmp.items()}
+        self.back = self._put_back() if self.amended else {}
         self.cands = self._candidates()
+
+    def _put_back(self):
+        """For each replaced order, the quantity that came back for it: order id -> lots. Orders replaced within
+        AMEND_GAP seconds of one another are taken together, and each lot re-entered counts for one of them only
+        (nearest the market first), so one order put back does not stand in for every order moved away."""
+        back = {}
+        for key, lst in self.by.items():
+            gone = sorted((o for o in lst if o.status == "R" and o.px is not None), key=lambda o: o.t_out)
+            if not gone:
+                continue
+            tin, side = self.tin[key], key[2]
+            g = 0
+            while g < len(gone):
+                h = g
+                while h + 1 < len(gone) and gone[h + 1].t_out - gone[g].t_out <= AMEND_GAP:
+                    h += 1
+                group = sorted(gone[g:h + 1], key=lambda o: -side * o.px)
+                ids = {o.oid for o in group}
+                for o in group:
+                    back[o.oid] = 0
+                pool = [r for r in lst[bisect_left(tin, gone[g].t_out):bisect_right(tin, gone[h].t_out + AMEND_GAP)]
+                        if r.px is not None and r.oid not in ids]
+                for r in sorted(pool, key=lambda r: -side * r.px):
+                    q = r.qty
+                    for o in group:
+                        if q <= 0:
+                            break
+                        if o.t_out <= r.t_in <= o.t_out + AMEND_GAP and (o.px - r.px) * side < AMEND_TICKS:
+                            take = min(q, o.qty - o.filled - back[o.oid])
+                            if take > 0:
+                                back[o.oid] += take
+                                q -= take
+                g = h + 1
+        return back
 
     def _candidates(self):
         """Pair each fill with the account's opposite-side orders that were entered before it and
@@ -126,16 +162,14 @@ class Index:
     def withdrawn(self, o):
         """Whether a replaced order took its size away from the market: less than half of what was left of it
         came back, within AMEND_GAP seconds, at a price less than AMEND_TICKS further away."""
-        key = (o.acct, o.inst, o.side)
-        lst, tin = self.by[key], self.tin[key]
-        back = sum(r.qty for r in lst[bisect_left(tin, o.t_out):bisect_right(tin, o.t_out + AMEND_GAP)]
-                   if r is not o and r.px is not None and (o.px - r.px) * o.side < AMEND_TICKS)
-        return back < 0.5 * (o.qty - o.filled)
+        return self.back.get(o.oid, 0) < 0.5 * (o.qty - o.filled)
 
-    def entered_after(self, acct, inst, side, t0, t1, within=None):
+    def entered_after(self, acct, inst, side, t0, t1, within=None, far=None):
         """Quantity the account entered or executed on (inst, side) in [t0, t1]. The window is closed
         at t0 because a re-quote often carries the same timestamp as the cancel it replaces. With `within`,
-        only orders entered that many ticks from the best price or nearer are counted."""
+        only orders entered that many ticks from the best price or nearer are counted, or at the price `far`
+        or nearer the market than it (the furthest price of the orders that were pulled): an account that
+        puts its orders back where they were after the market has moved is re-quoting."""
         key = (acct, inst, side)
         lst = self.by.get(key)
         if not lst:
@@ -144,7 +178,7 @@ class Index:
         part = lst[bisect_left(tin, t0):bisect_right(tin, t1)]
         if within is None:
             return sum(o.qty for o in part)
-        return sum(o.qty for o in part if o.px is None or o.dist <= within)
+        return sum(o.qty for o in part if o.px is None or o.dist <= within or (far is not None and (far - o.px) * side <= 0))
 
     def had_fill(self, acct, inst, side, t0, t1):
         ft = self.fill_t.get((acct, inst, side))
@@ -180,8 +214,11 @@ def evaluate(c, ix, P, kmap=None):
         return None
     tc = max(o.t_out for o in keep)
     sym = first.own_opp >= P.sym * (first.own_same + Q)
-    again = ix.entered_after(c["acct"], c["inst"], first.side, tc, tc + P.requote,
-                             P.d if ix.amended else None) >= 0.5 * Q
+    if ix.amended:
+        far = max(o.px for o in keep) if first.side < 0 else min(o.px for o in keep)
+        again = ix.entered_after(c["acct"], c["inst"], first.side, tc, tc + P.requote, P.d, far) >= 0.5 * Q
+    else:
+        again = ix.entered_after(c["acct"], c["inst"], first.side, tc, tc + P.requote) >= 0.5 * Q
     if P.exclusions and (sym or again):
         return None
     levels = len({o.px for o in keep})
@@ -197,7 +234,13 @@ def evaluate(c, ix, P, kmap=None):
 def instances(ix, P, kmap=None):
     """The candidates of one session that meet one parameter set. With pair="both" a set of orders can be a
     candidate twice, once under each pairing: it is counted once, and the first pairing's instance is kept."""
-    inst = [i for i in (evaluate(c, ix, P, kmap) for c in ix.cands) if i]
+    inst = []
+    for c in ix.cands:
+        i = evaluate(c, ix, P, kmap)
+        if i:
+            if ix.pair != "first":
+                i["gen"] = c["gen"].oid              # the executed order the instance is paired with
+            inst.append(i)
     if ix.pair != "both":
         return inst
     kept, seen = [], defaultdict(set)
@@ -206,6 +249,23 @@ def instances(ix, P, kmap=None):
             kept.append(i)
             seen[i["acct"]].update(i["oids"])
     return kept
+
+
+def repetitions(ix, inst):
+    """Per account, what counts toward the repetition requirement. In the published pairing, the instances.
+    In the wider pairings, the distinct executed orders they are paired with: an order that fills in three
+    pieces, with layers pulled after each piece, is one event and not three."""
+    n = defaultdict(int)
+    if ix.pair == "first":
+        for i in inst:
+            n[i["acct"]] += 1
+        return n
+    gens = defaultdict(set)
+    for i in inst:
+        gens[i["acct"]].add(i["gen"])
+    for a, g in gens.items():
+        n[a] = len(g)
+    return n
 
 
 def persistent(ix, P):
@@ -253,10 +313,7 @@ def detect(indexes, P):
     for ix in indexes:
         per.append(instances(ix, P, kmap))
     flagged = []
-    counts = [defaultdict(int) for _ in indexes]
-    for j, inst in enumerate(per):
-        for i in inst:
-            counts[j][i["acct"]] += 1
+    counts = [repetitions(ix, inst) for ix, inst in zip(indexes, per)]
     for j, inst in enumerate(per):
         lo = max(0, j - P.P_sessions + 1)
         for i in inst:

@@ -15,7 +15,7 @@ from dataclasses import asdict, replace
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 sys.path.insert(0, ROOT)
 from spoofbench.bench import make_session
-from spoofbench.detect import Index, Params, detect, evaluate, instances, score
+from spoofbench.detect import Index, Params, detect, evaluate, instances, repetitions, score
 
 LIBRARY = "0.6"
 SCHEMA = os.path.join(ROOT, "spec", "alert.schema.json")
@@ -144,10 +144,7 @@ def emit(indexes, P, budget=2.0):
     """Alert records for every instance detect() flags, in detector order. budget is the false-case budget the
     multiples were calibrated under, or None if they were not chosen by the seeded method."""
     kmap = dict(P.k_by_acct) if P.k_by_acct else None
-    per = [defaultdict(int) for _ in indexes]
-    for j, ix in enumerate(indexes):
-        for inst in instances(ix, P, kmap):
-            per[j][inst["acct"]] += 1
+    per = [repetitions(ix, instances(ix, P, kmap)) for ix in indexes]
     pos = {ix.s.sid: j for j, ix in enumerate(indexes)}
     out = []
     for n, i in enumerate(detect(indexes, P)):
